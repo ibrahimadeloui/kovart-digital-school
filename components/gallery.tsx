@@ -1,43 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { photos, type Photo } from "@/lib/content";
-
-function Frame({
-  photo,
-  index,
-  className,
-  onOpen,
-}: {
-  photo: Photo;
-  index: number;
-  className: string;
-  onOpen: (index: number) => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen(index)}
-      className={`group relative block overflow-hidden text-left ${className} ${
-        photo.contain ? "bg-white" : "bg-navy"
-      }`}
-    >
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className={`transition duration-700 group-hover:scale-[1.03] ${
-          photo.contain ? "object-contain p-4" : `object-cover ${photo.position ?? "object-center"}`
-        }`}
-      />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-4 pb-4 pt-16 text-sm font-medium text-white">
-        {photo.caption}
-      </span>
-    </button>
-  );
-}
+import { photos } from "@/lib/content";
+import { Reveal } from "@/components/reveal";
 
 export function Gallery() {
   const [index, setIndex] = useState<number | null>(null);
@@ -67,91 +32,54 @@ export function Gallery() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
-        <Frame
-          photo={photos[0]}
-          index={0}
-          onOpen={setIndex}
-          className="col-span-2 min-h-[420px] md:col-span-7 md:row-span-2 md:min-h-[640px]"
-        />
-        <Frame
-          photo={photos[1]}
-          index={1}
-          onOpen={setIndex}
-          className="col-span-1 min-h-[220px] md:col-span-5 md:min-h-[312px]"
-        />
-        <Frame
-          photo={photos[2]}
-          index={2}
-          onOpen={setIndex}
-          className="col-span-1 min-h-[220px] md:col-span-5 md:min-h-[312px]"
-        />
-        <Frame
-          photo={photos[3]}
-          index={3}
-          onOpen={setIndex}
-          className="col-span-2 min-h-[280px] md:col-span-6 md:min-h-[420px]"
-        />
-        <Frame
-          photo={photos[4]}
-          index={4}
-          onOpen={setIndex}
-          className="col-span-2 min-h-[280px] md:col-span-6 md:min-h-[420px]"
-        />
-        <Frame
-          photo={photos[5]}
-          index={5}
-          onOpen={setIndex}
-          className="col-span-1 min-h-[240px] md:col-span-4 md:min-h-[360px]"
-        />
-        <Frame
-          photo={photos[6]}
-          index={6}
-          onOpen={setIndex}
-          className="col-span-1 min-h-[240px] md:col-span-8 md:min-h-[360px]"
-        />
-        <Frame
-          photo={photos[7]}
-          index={7}
-          onOpen={setIndex}
-          className="col-span-2 min-h-[320px] md:col-span-7 md:min-h-[460px]"
-        />
-        <Frame
-          photo={photos[8]}
-          index={8}
-          onOpen={setIndex}
-          className="col-span-2 min-h-[240px] md:col-span-5 md:min-h-[460px]"
-        />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+        {photos.map((photo, photoIndex) => (
+          <Reveal
+            key={photo.src}
+            delay={(photoIndex % 2) * 90}
+            className={photoIndex % 5 === 0 ? "sm:col-span-2" : ""}
+          >
+            <button
+              type="button"
+              onClick={() => setIndex(photoIndex)}
+              className="shot group block w-full bg-white text-left"
+            >
+              <img src={photo.src} alt={photo.alt} className="shot-photo" />
+              <span className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-navy">
+                <span className="font-medium">{photo.caption}</span>
+                <span className="text-xs uppercase tracking-[0.16em] text-ink/45 transition-transform group-hover:translate-x-1">
+                  Voir
+                </span>
+              </span>
+            </button>
+          </Reveal>
+        ))}
       </div>
 
       {active ? (
         <div
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-navy/95 p-4 text-cream"
+          className="lightbox fixed inset-0 z-[80] flex flex-col items-center justify-center bg-navy/95 p-3 text-cream sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={active.caption}
           onClick={() => setIndex(null)}
         >
-          <div className="mb-4 flex w-full max-w-5xl items-center justify-between text-sm">
+          <div className="mb-3 flex w-full max-w-6xl items-center justify-between text-sm">
             <p>
-              {String(index! + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
+              {String((index ?? 0) + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
             </p>
-            <button
-              type="button"
-              className="border border-white/30 px-3 py-1.5"
-              onClick={() => setIndex(null)}
-            >
+            <button type="button" className="border border-white/30 px-3 py-1.5" onClick={() => setIndex(null)}>
               Fermer
             </button>
           </div>
           <img
             src={active.src}
             alt={active.alt}
-            className="max-h-[72vh] max-w-full object-contain"
+            className="lightbox-photo max-h-[78vh] max-w-full object-contain"
             onClick={(event) => event.stopPropagation()}
           />
           <div
-            className="mt-4 flex w-full max-w-5xl items-center justify-between gap-4"
+            className="mt-4 flex w-full max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
             onClick={(event) => event.stopPropagation()}
           >
             <p className="font-serif text-2xl">{active.caption}</p>
@@ -171,9 +99,7 @@ export function Gallery() {
                 type="button"
                 className="border border-white/30 px-4 py-2"
                 onClick={() =>
-                  setIndex((current) =>
-                    current === null ? current : (current + 1) % photos.length,
-                  )
+                  setIndex((current) => (current === null ? current : (current + 1) % photos.length))
                 }
               >
                 Suivant
