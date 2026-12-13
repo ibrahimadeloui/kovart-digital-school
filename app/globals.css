@@ -112,11 +112,6 @@ body {
   background: #fff;
 }
 
-.rail-photo {
-  height: 280px;
-  object-fit: contain;
-}
-
 .reveal {
   opacity: 0;
   transform: translateY(32px);
@@ -156,8 +151,8 @@ body {
   display: block;
   width: 100%;
   height: 280px;
-  object-fit: contain;
-  background: #fff;
+  object-fit: cover;
+  background: #0e2147;
 }
 
 .rail-card figcaption {
@@ -197,6 +192,155 @@ body {
 
 .lightbox-photo {
   animation: pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== KDS STUDIOS SPECTACULAR ANIMATIONS ===== */
+.perspective-stage {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.filmstrip-left {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  animation: filmLeft 52s linear infinite;
+  will-change: transform;
+}
+
+.filmstrip-right {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  animation: filmRight 58s linear infinite;
+  will-change: transform;
+}
+
+.filmstrip-left:hover,
+.filmstrip-right:hover {
+  animation-play-state: paused;
+}
+
+@keyframes filmLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes filmRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes recPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes progressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.aperture-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+.aperture-spin-reverse {
+  animation: slowSpinReverse 28s linear infinite;
+}
+
+.ken-burns {
+  animation: kenBurns 12s ease-in-out infinite;
+}
+
+.rec-dot {
+  animation: recPulse 1.6s ease-in-out infinite;
+}
+
+.stage-progress {
+  transform-origin: left center;
+  animation: progressSweep 4.5s linear infinite;
+}
+
+.portfolio-card-enter {
+  animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sprocket-bar {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(244, 239, 231, 0.22) 0px,
+    rgba(244, 239, 231, 0.22) 12px,
+    transparent 12px,
+    transparent 26px
+  );
+}
+
+.studio-glow {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(228, 83, 43, 0.24), transparent 46%),
+    radial-gradient(circle at 82% 70%, rgba(56, 114, 214, 0.2), transparent 50%),
+    linear-gradient(180deg, #09152e 0%, #0e2147 52%, #081226 100%);
 }
 
 @keyframes rise {
@@ -275,13 +419,21 @@ body {
 
   .ticker,
   .rail,
+  .filmstrip-left,
+  .filmstrip-right,
+  .aperture-spin,
+  .aperture-spin-reverse,
+  .ken-burns,
+  .rec-dot,
+  .stage-progress,
   .float-card,
   .hero-line,
   .hero-visual,
   .menu-link,
   .menu-panel,
   .lightbox,
-  .lightbox-photo {
+  .lightbox-photo,
+  .portfolio-card-enter {
     animation: none;
   }
 

@@ -1,32 +1,61 @@
-import { filieres, site } from "@/lib/content";
+import Link from "next/link";
+import { filieres, navLinks, poles, site } from "@/lib/content";
 import { Logo } from "@/components/logo";
 
 export function Footer() {
   return (
-    <footer className="bg-ink pb-24 text-cream lg:pb-0">
-      <div className="grid gap-12 px-4 py-14 sm:px-6 md:px-8 lg:grid-cols-12 lg:py-20">
-        <div className="lg:col-span-5">
-          <Logo className="h-14 w-auto sm:h-16" />
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/70">
-            Centre de formation professionnelle en photographie, cadrage et montage
-            vidéo, graphisme et métiers du numérique.
+    <footer className="bg-ink pb-24 text-cream xl:pb-0">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 md:px-8 lg:grid-cols-12 lg:py-20">
+        <div className="lg:col-span-4">
+          <Logo className="h-12 w-auto sm:h-14" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/75">
+            Fondée en {site.founded} à Porto-Novo par <strong>Koudousse Moustapha</strong>,{" "}
+            <strong>Kovart Digital Studios (KDS)</strong> réunit production audiovisuelle,
+            formation professionnelle (<strong>Kovart Digital School</strong>) et communication
+            digitale (<strong>KDS Medias</strong>).
           </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {poles.map((pole) => (
+              <Link
+                key={pole.slug}
+                href={pole.href}
+                className="border border-white/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream/85 transition-colors hover:border-orange hover:text-orange"
+              >
+                {pole.name}
+              </Link>
+            ))}
+          </div>
         </div>
-        <div className="lg:col-span-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cream/50">Filières</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {filieres.map((item) => (
-              <li key={item.num}>
-                <a href="#filieres" className="hover:text-white">
-                  {item.title}
-                </a>
+
+        <div className="lg:col-span-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Navigation</p>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-cream/80 transition-colors hover:text-white">
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
-        <div className="lg:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cream/50">Contact</p>
-          <a href={`tel:${site.phoneTel}`} className="mt-4 block font-serif text-3xl">
+
+        <div className="lg:col-span-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Filières KDS School</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {filieres.map((item) => (
+              <li key={item.num}>
+                <Link href="/kds-school" className="text-cream/80 transition-colors hover:text-white">
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Contact & Siège</p>
+          <a href={`tel:${site.phoneTel}`} className="mt-4 block font-serif text-3xl text-white hover:text-orange">
             {site.phoneDisplay}
           </a>
           <p className="mt-4 text-sm leading-relaxed text-cream/75">
@@ -36,11 +65,30 @@ export function Footer() {
               </span>
             ))}
           </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-orange px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+            >
+              WhatsApp
+            </a>
+            <Link
+              href="/contact"
+              className="border border-white/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-cream hover:border-white"
+            >
+              Devis en ligne
+            </Link>
+          </div>
         </div>
       </div>
-      <div className="flex flex-col gap-2 border-t border-white/10 px-4 py-5 text-xs text-cream/50 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8">
-        <p>© {new Date().getFullYear()} Kovart Digital School</p>
-        <p>Porto-Novo, Bénin</p>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-5 text-xs text-cream/50 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8">
+          <p>© {new Date().getFullYear()} Kovart Digital Studios & Kovart Digital School (KDS)</p>
+          <p>Porto-Novo, Quartier Houinvié — Bénin</p>
+        </div>
       </div>
     </footer>
   );
@@ -48,15 +96,18 @@ export function Footer() {
 
 export function MobileBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 lg:hidden">
-      <a href={`tel:${site.phoneTel}`} className="bg-navy py-4 text-center text-sm font-semibold text-cream">
+    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 xl:hidden">
+      <a href={`tel:${site.phoneTel}`} className="bg-navy py-3.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-cream">
         Appeler
       </a>
+      <Link href="/contact" className="bg-ink py-3.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-cream">
+        Devis
+      </Link>
       <a
         href={site.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-orange py-4 text-center text-sm font-semibold text-white"
+        className="bg-orange py-3.5 text-center text-xs font-semibold uppercase tracking-[0.12em] text-white"
       >
         WhatsApp
       </a>
