@@ -19,9 +19,12 @@ export function Reveal({
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
       },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.04, rootMargin: "0px 0px -4% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
