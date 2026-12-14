@@ -47,12 +47,13 @@ export function whatsappQuoteFor(offer: string) {
 
 export const navLinks = [
   { href: "/", label: "Accueil" },
-  { href: "/a-propos", label: "À propos & PDG" },
+  { href: "/realisations", label: "Réalisations" },
   { href: "/kds-studios", label: "KDS Studios" },
   { href: "/kds-school", label: "KDS School" },
   { href: "/kds-medias", label: "KDS Medias" },
+  { href: "/a-propos", label: "À propos & PDG" },
   { href: "/actualites", label: "Activités" },
-  { href: "/contact", label: "Contact / Devis" },
+  { href: "/contact", label: "Devis / Contact" },
 ] as const;
 
 export const poles = [
@@ -1205,5 +1206,463 @@ export const photos: Photo[] = [
     alt: "Affiche KDS présentant les filières : image, graphisme, community management, web et drone.",
     caption: "Nos filières certifiées",
     contain: true,
+  },
+];
+
+export type PortfolioSector =
+  | "Tous les projets"
+  | "Entreprises, Institutions & ONG"
+  | "Drone, Immobilier & Territoire"
+  | "Marques, Pub & Restauration"
+  | "Grands Événements & Concerts"
+  | "Studio, Corporate & Portraits"
+  | "Mariages & Cérémonies";
+
+export type PortfolioProject = {
+  id: string;
+  num: string;
+  title: string;
+  client: string;
+  sector: Exclude<PortfolioSector, "Tous les projets">;
+  year: string;
+  location: string;
+  summary: string;
+  challenge: string;
+  solution: string;
+  result: string;
+  deliverables: string[];
+  recommendedOffer: string;
+  ctaLabel: string;
+  gallery: { src: string; caption: string }[];
+};
+
+export const portfolioSectors: PortfolioSector[] = [
+  "Tous les projets",
+  "Entreprises, Institutions & ONG",
+  "Drone, Immobilier & Territoire",
+  "Marques, Pub & Restauration",
+  "Grands Événements & Concerts",
+  "Studio, Corporate & Portraits",
+  "Mariages & Cérémonies",
+];
+
+export const portfolioProjects: PortfolioProject[] = [
+  {
+    id: "projet-festival-masques",
+    num: "01",
+    title: "Couverture Officielle — Festival des Masques de Porto-Novo",
+    client: "Événement Culturel d’Envergure Nationale",
+    sector: "Grands Événements & Concerts",
+    year: "2025",
+    location: "Porto-Novo, Bénin",
+    summary:
+      "Reportage photographique complet sur deux journées intenses mêlant danses patrimoniales (Zangbeto, Egungun), tribunes officielles et grands concerts nocturnes.",
+    challenge:
+      "Capturer à la fois des mouvements rapides en plein soleil et des concerts nocturnes à basse lumière, tout en livrant rapidement des visuels prêts pour la presse et les réseaux.",
+    solution:
+      "Déploiement multi-boîtiers avec téléobjectifs lumineux, réglages haute vitesse sur les chorégraphies sacrées et maîtrise de l’exposition scénique de nuit.",
+    result:
+      "Plus de 450 clichés haute définition livrés, valorisant le patrimoine culturel béninois avec une qualité éditoriale digne des médias internationaux.",
+    deliverables: [
+      "Reportage jour & nuit (450+ photos HD)",
+      "Sélection presse & réseaux sociaux",
+      "Captation concerts & performances live",
+      "Étalonnage colorimétrique signature",
+    ],
+    recommendedOffer: "Pack Couverture Événementielle",
+    ctaLabel: "Confier mon événement à KDS",
+    gallery: [
+      {
+        src: "/images/studios/wt-festival-zangbeto.jpg",
+        caption: "Ronde spectaculaire des gardiens Zangbeto au cœur de l’arène",
+      },
+      {
+        src: "/images/studios/wt-festival-danse-masques.jpg",
+        caption: "Synchronisation et mouvement des masques traditionnels",
+      },
+      {
+        src: "/images/studios/wt-festival-show-live.jpg",
+        caption: "Captation scénique basse lumière du grand concert nocturne",
+      },
+      {
+        src: "/images/studios/wt-festival-corteges-masques.jpg",
+        caption: "Richesse des parures et étoffes royales en cortège",
+      },
+      {
+        src: "/images/studios/wt-festival-jeunes-danseurs.jpg",
+        caption: "Émotion et relève culturelle saisies au téléobjectif",
+      },
+      {
+        src: "/images/studios/wt-festival-masques-scene.jpg",
+        caption: "Identité visuelle officielle sur la grande scène de Porto-Novo",
+      },
+    ],
+  },
+  {
+    id: "projet-drone-territoire",
+    num: "02",
+    title: "Valorisation Aérienne par Drone — Patrimoine, Routes & Territoires",
+    client: "Missions Aériennes DJI · Tourisme, Foncier & Infrastructures",
+    sector: "Drone, Immobilier & Territoire",
+    year: "2026",
+    location: "Nord & Sud Bénin",
+    summary:
+      "Campagne de prises de vues aériennes haute résolution mettant en valeur l’architecture traditionnelle Tata Somba, les axes routiers, les domaines fonciers et les reliefs.",
+    challenge:
+      "Offrir des perspectives inédites permettant de visualiser l’implantation réelle d’un site, d’un bien immobilier ou d’une infrastructure avec une netteté irréprochable.",
+    solution:
+      "Intervention d’un télépilote professionnel certifié (drone stabilisé DJI & FPV), repérage solaire optimal et cadrages architecturaux multi-altitudes.",
+    result:
+      "Des visuels aériens spectaculaires qui augmentent immédiatement l’attractivité des projets immobiliers, touristiques et institutionnels.",
+    deliverables: [
+      "Photographies aériennes très haute définition",
+      "Plans larges d’implantation foncière & routière",
+      "Vues architecturales obliques & zénithales",
+      "Fichiers optimisés web, brochure & affichage grand format",
+    ],
+    recommendedOffer: "Pack Drone & Immobilier",
+    ctaLabel: "Réserver une mission Drone",
+    gallery: [
+      {
+        src: "/images/studios/wt-drone-tata-somba.jpg",
+        caption: "Architecture traditionnelle fortifiée Tata Somba vue du ciel",
+      },
+      {
+        src: "/images/studios/wt-drone-route-savane.jpg",
+        caption: "Perspective aérienne sur axe routier et grands espaces",
+      },
+      {
+        src: "/images/studios/wt-drone-collines-atacora.jpg",
+        caption: "Reliefs, collines et implantation villageoise en haute altitude",
+      },
+      {
+        src: "/images/studios/wt-drone-panorama-village.jpg",
+        caption: "Cartographie visuelle panoramique par drone stabilisé",
+      },
+    ],
+  },
+  {
+    id: "projet-culinaire-restaurant",
+    num: "03",
+    title: "Campagne Publicitaire & Stylisme Culinaire pour Restaurant",
+    client: "Restauration & Hôtellerie",
+    sector: "Marques, Pub & Restauration",
+    year: "2026",
+    location: "Bénin",
+    summary:
+      "Shooting commercial sur site et sur fond studio mobile destiné à renouveler la carte, les visuels publicitaires et les réseaux sociaux d’un établissement gastronomique.",
+    challenge:
+      "Donner immédiatement envie de commander en sublimant les textures, la fraîcheur des ingrédients et le cadre chaleureux du restaurant.",
+    solution:
+      "Éclairage directionnel de studio transporté sur place, mise en scène en mouvement (service en salle) et stylisme soigné des assiettes et boissons.",
+    result:
+      "Une banque d’images publicitaires appétissantes et premium qui élève instantanément le positionnement perçu de l’établissement et stimule les réservations.",
+    deliverables: [
+      "Pack photos plats signatures détourés & mis en scène",
+      "Visuels d’ambiance salle & expérience client",
+      "Formats verticaux et carrés prêts pour campagnes sponsorisées",
+      "Retouche colorimétrique gastronomique",
+    ],
+    recommendedOffer: "Pack Visibilité Entreprise",
+    ctaLabel: "Sublimer mes produits / mon restaurant",
+    gallery: [
+      {
+        src: "/images/studios/wt-culinaire-dressage-chef.jpg",
+        caption: "Mise en scène publicitaire minimaliste sur fond ocre chaud",
+      },
+      {
+        src: "/images/studios/wt-culinaire-table-restaurant.jpg",
+        caption: "Valorisation de l’art de la table et du cadre du restaurant",
+      },
+      {
+        src: "/images/studios/wt-culinaire-plateau-grill.jpg",
+        caption: "Cadrage vivant en situation de service mettant l’eau à la bouche",
+      },
+    ],
+  },
+  {
+    id: "projet-beninbee-institutionnel",
+    num: "04",
+    title: "Reportage Institutionnel — Finale Nationale BeninBee",
+    client: "BeninBee (Benin National Spelling Bee)",
+    sector: "Entreprises, Institutions & ONG",
+    year: "2026",
+    location: "Bénin",
+    summary:
+      "Couverture photographique officielle du concours national d’épellation BeninBee : candidats au pupitre, concentration du jury, public et remise de distinctions.",
+    challenge:
+      "Documenter un événement éducatif officiel sans perturber la concentration des jeunes candidats tout en captant la tension positive et le sérieux de l’organisation.",
+    solution:
+      "Prises de vues silencieuses longue focale, couverture équilibrée des partenaires/bannières officielles, des délibérations du jury et des portraits d’enfants.",
+    result:
+      "Un dossier visuel institutionnel complet utilisé pour les rapports partenaires, la communication presse et la promotion de l’édition suivante.",
+    deliverables: [
+      "Couverture protocolaire & visibilité des bannières partenaires",
+      "Portraits en action des candidats et membres du jury",
+      "Photos d’ensemble de l’audience et des temps forts",
+      "Galerie livrée triée et prête pour communiqués officiels",
+    ],
+    recommendedOffer: "KDS Medias — Communication Institutionnelle",
+    ctaLabel: "Couvrir notre événement institutionnel",
+    gallery: [
+      {
+        src: "/images/studios/wt-beninbee-finale.jpg",
+        caption: "Candidate finaliste devant la bannière officielle BeninBee",
+      },
+      {
+        src: "/images/studios/wt-beninbee-jury.jpg",
+        caption: "Concentration et rigueur à la table officielle du jury",
+      },
+    ],
+  },
+  {
+    id: "projet-portraits-studio-corporate",
+    num: "05",
+    title: "Portraits de Dirigeants, Mode & Prestige au Studio KDS",
+    client: "Cadres, Entrepreneurs, Artistes & Particuliers",
+    sector: "Studio, Corporate & Portraits",
+    year: "2025 – 2026",
+    location: "Studio KDS · Houinvié, Porto-Novo",
+    summary:
+      "Séances personnalisées en studio pour renforcer la crédibilité professionnelle des dirigeants (LinkedIn, presse, site web) et sublimer les créations mode & tenues d’apparat.",
+    challenge:
+      "Mettre à l’aise chaque profil devant l’objectif pour obtenir une posture naturelle, charismatique et alignée sur l’image qu’il souhaite projeter.",
+    solution:
+      "Coaching de pose dirigé par les photographes KDS, schémas d’éclairage multi-sources sur fonds peints et retouche haute définition respectant le grain de peau naturel.",
+    result:
+      "Des portraits signatures puissants qui inspirent immédiatement confiance aux clients, recruteurs, partenaires et audiences.",
+    deliverables: [
+      "Séance guidée en studio climatisé avec changements de tenues",
+      "Sélection retouchée haute définition (grain & colorimétrie pro)",
+      "Déclinaisons recadrées pour LinkedIn, CV, affiches & presse",
+      "Livraison numérique sécurisée haute résolution",
+    ],
+    recommendedOffer: "Pack Image Professionnelle",
+    ctaLabel: "Réserver ma séance Studio / Corporate",
+    gallery: [
+      {
+        src: "/images/studios/wt-studio-dirigeant-corporate.jpg",
+        caption: "Portrait corporate de dirigeant — assurance et professionnalisme",
+      },
+      {
+        src: "/images/studios/wt-studio-elegance-royale.jpg",
+        caption: "Portrait studio haute couture aux couleurs vibrantes",
+      },
+      {
+        src: "/images/studios/wt-studio-couple-indigo.jpg",
+        caption: "Portrait duo royal en dentelle bleu cobalt",
+      },
+      {
+        src: "/images/studios/wt-studio-beaute-lumiere.jpg",
+        caption: "Éclairage beauté doré pour book mannequin & marque",
+      },
+      {
+        src: "/images/studios/wt-studio-mode-silhouette.jpg",
+        caption: "Direction artistique mode & silhouette contemporaine",
+      },
+      {
+        src: "/images/studios/wt-studio-tradition-moderne.jpg",
+        caption: "Portrait masculin alliant charisme et patrimoine vestimentaire",
+      },
+    ],
+  },
+  {
+    id: "projet-mariages-et-dot",
+    num: "06",
+    title: "Reportages Mariages de Prestige & Cérémonies de Dot",
+    client: "Couples & Familles",
+    sector: "Mariages & Cérémonies",
+    year: "2024 – 2025",
+    location: "Porto-Novo & Cotonou",
+    summary:
+      "Accompagnement visuel intégral des plus beaux engagements : cortège nocturne des offrandes de la dot, tenues royales traditionnelles, préparatifs, cérémonie civile/religieuse et réception.",
+    challenge:
+      "Ne manquer aucune émotion éphémère, du détail des alliances jusqu’à l’effervescence des familles, de jour comme de nuit.",
+    solution:
+      "Équipe dédiée KDS Studios assurant à la fois la photographie créative des détails (macro alliances, accessoires), les portraits posés cinématographiques et le reportage sur le vif.",
+    result:
+      "Un patrimoine familial intemporel livré avec une esthétique haut de gamme qui traverse les générations.",
+    deliverables: [
+      "Couverture complète Dot traditionnelle + Mariage civil & religieux",
+      "Séance couple créative & photos des détails / alliances",
+      "Galerie privée haute définition retouchée",
+      "Option film de mariage & prise de vue drone",
+    ],
+    recommendedOffer: "Pack Couverture Événementielle",
+    ctaLabel: "Vérifier nos disponibilités Mariage & Dot",
+    gallery: [
+      {
+        src: "/images/studios/wt-mariage-complicite.jpg",
+        caption: "Joie spontanée des mariés entourés du cortège d’honneur",
+      },
+      {
+        src: "/images/studios/wt-dot-couple-royal.jpg",
+        caption: "Élégance royale des fiancés lors de la cérémonie de dot",
+      },
+      {
+        src: "/images/studios/wt-dot-cortege-offrandes.jpg",
+        caption: "Entrée nocturne du cortège d’offrandes de la dot",
+      },
+      {
+        src: "/images/studios/wt-mariage-alliances-art.jpg",
+        caption: "Création macro artistique autour des alliances",
+      },
+      {
+        src: "/images/studios/wt-mariage-portrait-couple.jpg",
+        caption: "Portrait intime tout en douceur et émotion",
+      },
+    ],
+  },
+  {
+    id: "projet-concert-elifaz",
+    num: "07",
+    title: "Captation Scénique — Concert Live « Fofo Logozo » (ELIFAZ)",
+    client: "ELIFAZ · Production Musicale & Spectacle",
+    sector: "Grands Événements & Concerts",
+    year: "2025",
+    location: "Bénin",
+    summary:
+      "Couverture live intégrale du spectacle organisé par ELIFAZ : performances d’artistes sur scène, musiciens, réactions du public et coulisses.",
+    challenge:
+      "Restituer la puissance d’un spectacle nocturne malgré les variations rapides d’éclairage LED et de fumée scénique.",
+    solution:
+      "Optiques à grande ouverture, cadrages dynamiques au pied de scène et sélection orientée communication post-événement.",
+    result:
+      "Des visuels vibrants permettant aux organisateurs et aux artistes de capitaliser sur le succès du concert auprès de leurs sponsors et fans.",
+    deliverables: [
+      "Photos live haute intensité des artistes sur scène",
+      "Clichés d’ambiance public & ferveur de la salle",
+      "Sélection rapide pour communication à chaud sur les réseaux",
+    ],
+    recommendedOffer: "Pack Couverture Événementielle",
+    ctaLabel: "Faire couvrir mon concert / spectacle",
+    gallery: [
+      {
+        src: "/images/studios/wt-concert-fofo-logozo.jpg",
+        caption: "Duo scénique en pleine performance au concert Fofo Logozo",
+      },
+      {
+        src: "/images/studios/wt-festival-show-live.jpg",
+        caption: "Maîtrise des projecteurs et ambiances live nocturnes",
+      },
+    ],
+  },
+  {
+    id: "projet-conference-gnsd",
+    num: "08",
+    title: "Couverture Corporate — Masterclass E-Commerce & Applications SaaS",
+    client: "GNSD & Écosystème Digital · Porto-Novo",
+    sector: "Entreprises, Institutions & ONG",
+    year: "2025",
+    location: "Campus & Studio KDS, Porto-Novo",
+    summary:
+      "Reportage corporate et portraits officiels lors d’une conférence dédiée à l’entrepreneuriat numérique, aux sites e-commerce et aux solutions SaaS.",
+    challenge:
+      "Valoriser l’expertise de l’oratrice, l’engagement de l’auditoire et fournir des portraits officiels exploitables immédiatement sur LinkedIn et les supports corporate.",
+    solution:
+      "Combinaison d’un reportage discret en salle de conférence et d’une séance photo officielle sous fonds studio KDS à l’issue de l’intervention.",
+    result:
+      "Un kit média complet (discours en action, interactions public, portraits officiels) renforçant l’autorité des intervenants et organisateurs.",
+    deliverables: [
+      "Reportage conférence & démonstrations produits",
+      "Portraits éditoriaux de l’intervenante en action",
+      "Photos de groupe officielles sous éclairage studio",
+    ],
+    recommendedOffer: "Pack Image Professionnelle",
+    ctaLabel: "Couvrir mon séminaire / ma conférence",
+    gallery: [
+      {
+        src: "/images/studios/gnsd-vue-ensemble-salle.jpg",
+        caption: "Vue d’ensemble de la conférence digitale en salle comble",
+      },
+      {
+        src: "/images/studios/gnsd-portrait-intervenante.jpg",
+        caption: "Portrait éditorial de la conférencière en pleine intervention",
+      },
+      {
+        src: "/images/studios/gnsd-demo-mobile.jpg",
+        caption: "Illustration concrète des outils mobiles et digitaux",
+      },
+      {
+        src: "/images/studios/gnsd-photo-famille-studio.jpg",
+        caption: "Photo officielle de clôture sous fonds déroulants du studio KDS",
+      },
+      {
+        src: "/images/studios/gnsd-pdg-et-invitee.jpg",
+        caption: "Portrait officiel avec le fondateur Koudousse Moustapha",
+      },
+    ],
+  },
+  {
+    id: "projet-octobre-rose-ong",
+    num: "09",
+    title: "Campagne d’Impact Social — Sensibilisation Santé Octobre Rose",
+    client: "Initiative Santé Féminine & Communauté KDS",
+    sector: "Entreprises, Institutions & ONG",
+    year: "2025",
+    location: "Porto-Novo, Bénin",
+    summary:
+      "Documentation visuelle sensible et engagée d’une journée de sensibilisation au dépistage et à la santé des femmes dans le cadre d’Octobre Rose.",
+    challenge:
+      "Saisir avec respect l’écoute des participantes, la clarté des supports médicaux projetés et la dimension humaine de la mobilisation.",
+    solution:
+      "Équilibre d’exposition maîtrisé entre l’écran didactique et l’intervenante, complété par une série de portraits lumineux du public engagé.",
+    result:
+      "Des images authentiques et porteuses de sens, idéales pour les rapports d’impact d’ONG, campagnes de sensibilisation et bilans RSE.",
+    deliverables: [
+      "Reportage de sensibilisation & pédagogie visuelle",
+      "Portraits humains des intervenants et bénéficiaires",
+      "Photo officielle de mobilisation collective",
+    ],
+    recommendedOffer: "KDS Medias — Communication Institutionnelle",
+    ctaLabel: "Valoriser notre projet ONG / RSE",
+    gallery: [
+      {
+        src: "/images/studios/octobre-rose-projection.jpg",
+        caption: "Pédagogie visuelle et prévention santé lors d’Octobre Rose",
+      },
+      {
+        src: "/images/studios/octobre-rose-message.jpg",
+        caption: "Prise de parole engagée de la conférencière",
+      },
+      {
+        src: "/images/studios/octobre-rose-groupe.jpg",
+        caption: "Photo commémorative de la mobilisation collective",
+      },
+    ],
+  },
+  {
+    id: "projet-shooting-exterieur-art",
+    num: "10",
+    title: "Direction Artistique Extérieure — Série « Clair-Obscur Nature »",
+    client: "Shooting Privé & Éditorial Créatif",
+    sector: "Studio, Corporate & Portraits",
+    year: "2026",
+    location: "Extérieur, Bénin",
+    summary:
+      "Transformation d’un décor naturel boisé en véritable plateau cinématographique grâce aux techniques d’éclairage déporté haute puissance.",
+    challenge:
+      "Créer un rendu magazine spectaculaire et dramatique en extérieur, loin des clichés plats en lumière ambiante ordinaire.",
+    solution:
+      "Mise en œuvre d’un contre-jour directionnel au flash déporté (strobist) sculptant la silhouette et magnifiant les motifs du tissu africain.",
+    result:
+      "Une série photographique à forte signature artistique démontrant la capacité de KDS Studios à créer une ambiance studio n’importe où.",
+    deliverables: [
+      "Direction artistique & repérage décor extérieur",
+      "Éclairage cinématographique multi-flashs sur site",
+      "Étalonnage fine-art haute résolution",
+    ],
+    recommendedOffer: "Pack Image Professionnelle",
+    ctaLabel: "Planifier un shooting créatif sur mesure",
+    gallery: [
+      {
+        src: "/images/studios/wt-nature-clair-obscur.jpg",
+        caption: "Atmosphère clair-obscur créée au flash déporté en pleine nature",
+      },
+      {
+        src: "/images/studios/wt-studio-beaute-lumiere.jpg",
+        caption: "Maîtrise de la lumière créative en intérieur comme en extérieur",
+      },
+    ],
   },
 ];

@@ -40,20 +40,21 @@ export function Header() {
           <Logo priority className="h-9 w-auto sm:h-11" />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-4 xl:flex" aria-label="Navigation principale">
           {navLinks.map((link) => {
             const active = pathname === link.href;
-            const isStudios = link.href === "/kds-studios";
+            const isHighlighted =
+              link.href === "/kds-studios" || link.href === "/realisations";
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative flex items-center gap-1.5 py-1 text-sm font-medium tracking-wide transition-colors ${
+                className={`relative flex items-center gap-1.5 py-1 text-[13px] font-medium tracking-wide transition-colors ${
                   active ? "text-orange" : "text-cream hover:text-orange"
                 }`}
               >
-                {isStudios ? (
-                  <span className="rec-dot inline-block h-2 w-2 rounded-full bg-orange" aria-hidden="true" />
+                {isHighlighted ? (
+                  <span className="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />
                 ) : null}
                 {link.label}
                 {active ? (
@@ -63,20 +64,20 @@ export function Header() {
             );
           })}
           <Link
-            href="/contact"
-            className="shine bg-orange px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            href="/realisations#devis-express"
+            className="shine bg-orange px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform hover:-translate-y-0.5"
           >
-            Devis / Inscription
+            Devis gratuit
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3 xl:hidden">
+        <div className="flex items-center gap-2.5 xl:hidden">
           <Link
-            href="/kds-studios"
+            href="/realisations"
             className="hidden items-center gap-1.5 border border-white/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream sm:inline-flex"
           >
             <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
-            Studios
+            Portfolio
           </Link>
           <button
             type="button"

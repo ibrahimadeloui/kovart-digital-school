@@ -18,28 +18,28 @@ const heroWorlds = [
     label: "Drone",
     title: "Architecture Tata Somba & territoires vus du ciel",
     src: "/images/studios/wt-drone-tata-somba.jpg",
-    href: "/kds-studios",
+    href: "/realisations",
   },
   {
     badge: "KDS Studios · Portrait & Mode",
     label: "Studio",
     title: "Séances studio haute couture & portraits corporate",
     src: "/images/studios/wt-studio-elegance-royale.jpg",
-    href: "/kds-studios",
+    href: "/realisations",
   },
   {
     badge: "KDS Studios · Patrimoine & Live",
     label: "Culture",
     title: "Festival des Masques de Porto-Novo & grands concerts",
     src: "/images/studios/wt-festival-zangbeto.jpg",
-    href: "/kds-studios",
+    href: "/realisations",
   },
   {
     badge: "KDS Studios & Medias · Marques",
     label: "Marques",
     title: "Photographie culinaire, publicitaire & institutionnelle",
     src: "/images/studios/wt-culinaire-dressage-chef.jpg",
-    href: "/kds-studios",
+    href: "/realisations",
   },
 ] as const;
 
@@ -141,24 +141,24 @@ export function HomeHeroCinema() {
             style={{ animationDelay: "0.56s" }}
           >
             <Link
-              href="/kds-school"
+              href="/realisations"
               className="shine bg-orange px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(228,83,43,0.35)] transition-transform hover:-translate-y-0.5"
             >
-              Découvrir les 7 filières
+              Voir nos projets réalisés & Devis
             </Link>
             <Link
-              href="/kds-studios"
+              href="/kds-school"
               className="group flex items-center gap-2 border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange hover:bg-white/10"
             >
-              <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
-              <span>Explorer KDS Studios 3D</span>
+              <span>Découvrir les 7 filières</span>
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
             <Link
-              href="/contact"
-              className="border border-white/20 px-5 py-3.5 text-sm font-semibold text-cream/90 transition-colors hover:border-white"
+              href="/kds-studios"
+              className="flex items-center gap-2 border border-white/20 px-5 py-3.5 text-sm font-semibold text-cream/90 transition-colors hover:border-orange"
             >
-              Devis / Inscription
+              <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
+              <span>KDS Studios 3D</span>
             </Link>
           </div>
 
@@ -384,12 +384,20 @@ export function HomeStudiosShowreelSection() {
           </Reveal>
 
           <Reveal delay={100}>
-            <Link
-              href="/kds-studios"
-              className="shine inline-flex items-center gap-2 bg-orange px-6 py-4 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(228,83,43,0.35)]"
-            >
-              Ouvrir le studio 3D & les 36 œuvres →
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/realisations"
+                className="shine inline-flex items-center gap-2 bg-orange px-6 py-4 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(228,83,43,0.35)]"
+              >
+                Voir les 10 projets clients & Demander un devis →
+              </Link>
+              <Link
+                href="/kds-studios"
+                className="inline-flex items-center gap-2 border border-white/30 bg-white/5 px-5 py-4 text-sm font-semibold text-white hover:border-orange"
+              >
+                Galerie 3D KDS Studios
+              </Link>
+            </div>
           </Reveal>
         </div>
       </div>
@@ -400,7 +408,7 @@ export function HomeStudiosShowreelSection() {
           {rowOne.map((work, idx) => (
             <Link
               key={`home-r1-${work.id}-${idx}`}
-              href="/kds-studios#portfolio"
+              href="/realisations"
               className="group relative h-56 w-80 shrink-0 overflow-hidden border border-white/15 bg-[#071126] shadow-xl sm:h-64 sm:w-96"
             >
               <img
@@ -429,7 +437,7 @@ export function HomeStudiosShowreelSection() {
           {rowTwo.map((work, idx) => (
             <Link
               key={`home-r2-${work.id}-${idx}`}
-              href="/kds-studios#portfolio"
+              href="/realisations"
               className="group relative h-56 w-80 shrink-0 overflow-hidden border border-white/15 bg-[#071126] shadow-xl sm:h-64 sm:w-96"
             >
               <img
