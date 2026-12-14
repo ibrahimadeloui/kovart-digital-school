@@ -133,8 +133,8 @@ export function StudiosShowcase() {
   const [category, setCategory] = useState<StudioWorkCategory>("Tous");
   const [lightboxWork, setLightboxWork] = useState<StudioWork | null>(null);
 
-  const heroHighlights = useMemo(() => studiosWorks.slice(0, 6), []);
-  const stageWorks = useMemo(() => studiosWorks.slice(0, 12), []);
+  const heroHighlights = useMemo(() => studiosWorks.slice(0, 8), []);
+  const stageWorks = useMemo(() => studiosWorks.slice(0, 16), []);
 
   const filteredWorks = useMemo(() => {
     if (category === "Tous") return studiosWorks;
@@ -190,12 +190,12 @@ export function StudiosShowcase() {
   };
 
   const firstStrip = useMemo(() => {
-    const slice = studiosWorks.slice(0, 12);
+    const slice = studiosWorks.slice(0, 18);
     return [...slice, ...slice];
   }, []);
 
   const secondStrip = useMemo(() => {
-    const slice = studiosWorks.slice(12, 24);
+    const slice = studiosWorks.slice(18, 36);
     return [...slice, ...slice];
   }, []);
 
@@ -629,10 +629,11 @@ export function StudiosShowcase() {
                 Le portfolio KDS Studios.
               </h2>
               <p className="mt-3 max-w-2xl text-cream/75">
-                Sélection authentique de couvertures photographiques et événementielles
-                réalisées par nos équipes (Reportage GNSD E-commerce & Digital, Campagne
-                Octobre Rose Sensibilisation, Portraits & Sessions Studio). Survolez une œuvre
-                pour activer le relief optique 3D.
+                Sélection authentique de 36 productions réalisées par Kovart Digital Studios :
+                prises de vues aériennes par drone DJI, portraits haute couture en studio,
+                Festival des Masques de Porto-Novo, mariages & cérémonies de dot, photographie
+                culinaire, BeninBee et conférences. Survolez une œuvre pour activer le relief
+                optique 3D.
               </p>
             </div>
 

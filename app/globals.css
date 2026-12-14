@@ -343,6 +343,60 @@ body {
     linear-gradient(180deg, #09152e 0%, #0e2147 52%, #081226 100%);
 }
 
+/* ===== PRO HOMEPAGE ANIMATIONS ===== */
+.hero-grid-bg {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 231, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 231, 0.05) 1px, transparent 1px);
+}
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.12);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 32px);
+  }
+  50% {
+    transform: translate3d(0, -8px, 32px);
+  }
+}
+
+.aurora-orb {
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.badge-float {
+  animation: badgeFloat 5.5s ease-in-out infinite;
+}
+
+.badge-float-delayed {
+  animation: badgeFloat 6.2s ease-in-out 1.4s infinite;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
