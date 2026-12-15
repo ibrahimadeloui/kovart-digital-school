@@ -117,7 +117,7 @@ export const ceoBio = {
     "Télépilote de drone",
     "Formateur",
   ],
-  portraitSrc: "/images/pdg-koudousse-moustapha.jpg",
+  portraitSrc: "/images/pdg-koudousse-moustapha-v2.jpg",
   portraitAlt:
     "Portrait de Koudousse Moustapha, Fondateur de Kovart Digital Studios et Promoteur de Kovart Digital School.",
   actionSrc: "/images/formateur.jpg",
