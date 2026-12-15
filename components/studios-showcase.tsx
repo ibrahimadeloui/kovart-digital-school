@@ -10,6 +10,7 @@ import {
   type StudioWork,
   type StudioWorkCategory,
 } from "@/lib/content";
+import { UncroppedStageImage } from "@/components/full-image";
 import { Reveal } from "@/components/reveal";
 
 function TiltWorkCard({
@@ -69,18 +70,15 @@ function TiltWorkCard({
           ? "transform 110ms ease-out, box-shadow 300ms ease"
           : "transform 550ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 550ms ease",
       }}
-      className="portfolio-card-enter group relative block w-full overflow-hidden border border-white/10 bg-[#0b1836] text-left shadow-[0_18px_45px_rgba(4,10,24,0.45)] hover:border-orange/70 hover:shadow-[0_28px_70px_rgba(228,83,43,0.24)]"
+      className="portfolio-card-enter group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b1836] p-3 text-left shadow-[0_18px_45px_rgba(4,10,24,0.45)] hover:border-orange/70 hover:shadow-[0_28px_70px_rgba(228,83,43,0.24)]"
     >
-      <div
-        className={`relative w-full overflow-hidden bg-[#081226] ${
-          work.orientation === "portrait" ? "aspect-[4/5]" : "aspect-[16/11]"
-        }`}
-      >
+      <div className="relative w-full overflow-hidden rounded-xl bg-[#061024]">
+        {/* Full uncropped image */}
         <img
           src={work.src}
           alt={work.title}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
+          className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-103"
         />
 
         {/* Specular spotlight glare following cursor */}
@@ -89,37 +87,31 @@ function TiltWorkCard({
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: style.hovered ? 1 : 0,
-            background: `radial-gradient(circle at ${style.glareX}% ${style.glareY}%, rgba(255,255,255,0.34), rgba(228,83,43,0.12) 34%, transparent 64%)`,
+            background: `radial-gradient(circle at ${style.glareX}% ${style.glareY}%, rgba(255,255,255,0.28), rgba(228,83,43,0.12) 34%, transparent 64%)`,
           }}
         />
 
-        {/* Cinema corner brackets */}
-        <span className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-white/50 transition-colors group-hover:border-orange" />
-        <span className="pointer-events-none absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-white/50 transition-colors group-hover:border-orange" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-white/50 transition-colors group-hover:border-orange" />
-        <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-white/50 transition-colors group-hover:border-orange" />
-
         {/* Category pill */}
-        <div className="absolute left-4 top-4 flex items-center gap-2 bg-navy/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-cream backdrop-blur-sm">
+        <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-navy/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-orange" />
           {work.category}
         </div>
+      </div>
 
-        {/* Gradient & hover reveal */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060e20] via-[#060e20]/80 to-transparent p-4 pt-14">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-orange">
-            {work.project} · {work.year}
-          </p>
-          <h3 className="mt-1 font-serif text-xl leading-snug text-white sm:text-2xl">
-            {work.title}
-          </h3>
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-cream/75">
-            {work.description}
-          </p>
-          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-transform group-hover:translate-x-1 group-hover:text-orange">
-            Ouvrir en plein écran →
-          </span>
-        </div>
+      {/* Caption below image so 100% of the photograph is visible in full */}
+      <div className="px-1.5 pt-3.5 pb-1">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-orange">
+          {work.project} · {work.year}
+        </p>
+        <h3 className="mt-1 font-serif text-lg leading-snug text-white sm:text-xl">
+          {work.title}
+        </h3>
+        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-cream/75">
+          {work.description}
+        </p>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-transform group-hover:translate-x-1 group-hover:text-orange">
+          Ouvrir en plein écran →
+        </span>
       </div>
     </button>
   );
@@ -313,52 +305,35 @@ export function StudiosShowcase() {
               />
 
               {/* Main Camera Viewfinder Frame */}
-              <div className="relative overflow-hidden border border-white/25 bg-[#050c1c] shadow-[0_35px_90px_rgba(0,0,0,0.65)]">
+              <div className="relative overflow-hidden rounded-2xl border border-white/25 bg-[#050c1c] shadow-[0_35px_90px_rgba(0,0,0,0.65)]">
                 {/* HUD Top Bar */}
                 <div className="flex items-center justify-between border-b border-white/10 bg-[#061024]/90 px-4 py-2.5 font-mono text-[11px] tracking-widest text-cream/80">
                   <span className="flex items-center gap-2">
                     <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
                     KDS-CAM A · RAW
                   </span>
-                  <span>ISO 400 · 1/250s · f/1.8</span>
+                  <span className="hidden sm:inline">ISO 400 · 1/250s · f/1.8</span>
                   <span className="text-orange">
                     {String(heroSlide + 1).padStart(2, "0")}/{String(heroHighlights.length).padStart(2, "0")}
                   </span>
                 </div>
 
-                {/* Crossfading Ken Burns Photos */}
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#061024]">
-                  {heroHighlights.map((item, idx) => {
-                    const active = idx === heroSlide;
-                    return (
-                      <img
-                        key={item.id}
-                        src={item.src}
-                        alt={item.title}
-                        className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ${
-                          active ? "ken-burns opacity-100" : "opacity-0"
-                        }`}
-                      />
-                    );
-                  })}
+                {/* Uncropped Photos */}
+                <UncroppedStageImage
+                  key={heroHighlights[heroSlide].src}
+                  src={heroHighlights[heroSlide].src}
+                  alt={heroHighlights[heroSlide].title}
+                  className="aspect-[16/11] w-full"
+                  imgClassName="p-2"
+                />
 
-                  {/* Viewfinder center crosshair */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 flex items-center justify-center"
-                  >
-                    <div className="h-10 w-10 border border-white/25" />
-                  </div>
-
-                  {/* Active Shot Caption */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050c1c] via-[#050c1c]/75 to-transparent p-4 pt-12">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-orange">
-                      {heroHighlights[heroSlide].project}
-                    </p>
-                    <p className="mt-1 font-serif text-xl text-white sm:text-2xl">
-                      {heroHighlights[heroSlide].title}
-                    </p>
-                  </div>
+                <div className="border-t border-white/10 bg-[#061024] px-4 pt-3 pb-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-orange">
+                    {heroHighlights[heroSlide].project}
+                  </p>
+                  <p className="mt-0.5 truncate font-serif text-lg text-white sm:text-xl">
+                    {heroHighlights[heroSlide].title}
+                  </p>
                 </div>
 
                 {/* Slide selector pills */}
@@ -489,29 +464,29 @@ export function StudiosShowcase() {
                     transition:
                       "transform 750ms cubic-bezier(0.16, 1, 0.3, 1), opacity 650ms ease",
                   }}
-                  className={`absolute w-[84vw] max-w-[660px] cursor-pointer overflow-hidden border bg-[#0c1b3b] shadow-[0_30px_80px_rgba(0,0,0,0.65)] ${
+                  className={`absolute w-[84vw] max-w-[660px] cursor-pointer overflow-hidden rounded-2xl border bg-[#0c1b3b] shadow-[0_30px_80px_rgba(0,0,0,0.65)] ${
                     offset === 0 ? "border-orange" : "border-white/15 hover:border-white/40"
                   }`}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060f22]">
-                    <img
+                    <UncroppedStageImage
                       src={work.src}
                       alt={work.title}
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full"
+                      imgClassName="p-2"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050c1c] via-[#050c1c]/70 to-transparent p-4 sm:p-6">
+                    <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#050c1c] via-[#050c1c]/75 to-transparent p-4 sm:p-5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="bg-orange px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                        <span className="rounded-full bg-orange px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
                           {work.category}
                         </span>
                         <span className="font-mono text-xs text-cream/70">
                           {String(idx + 1).padStart(2, "0")} / {String(stageWorks.length).padStart(2, "0")}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-serif text-xl text-white sm:text-3xl">
+                      <h3 className="mt-1.5 font-serif text-lg text-white sm:text-2xl">
                         {work.title}
                       </h3>
-                      <p className="mt-1 text-xs text-cream/75 sm:text-sm">{work.project}</p>
                     </div>
                   </div>
                   {offset === 0 && autoPlay ? (
@@ -565,19 +540,19 @@ export function StudiosShowcase() {
                 key={`strip1-${work.id}-${index}`}
                 type="button"
                 onClick={() => setLightboxWork(work)}
-                className="group relative h-48 w-72 shrink-0 overflow-hidden border border-white/15 bg-navy text-left sm:h-56 sm:w-88"
+                className="group relative h-48 w-72 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-navy text-left sm:h-56 sm:w-88"
               >
-                <img
+                <UncroppedStageImage
                   src={work.src}
                   alt={work.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                  className="h-full w-full"
+                  imgClassName="p-1 transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
-                <span className="absolute left-3 top-2.5 font-mono text-[10px] tracking-widest text-orange">
-                  RAW #{String((index % 12) + 1).padStart(2, "0")}
+                <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-85" />
+                <span className="absolute left-3 top-2.5 z-20 font-mono text-[10px] tracking-widest text-orange">
+                  RAW #{String((index % 18) + 1).padStart(2, "0")}
                 </span>
-                <span className="absolute inset-x-3 bottom-2.5 truncate font-serif text-base text-white">
+                <span className="absolute inset-x-3 bottom-2.5 z-20 truncate font-serif text-base text-white">
                   {work.title}
                 </span>
               </button>
@@ -595,19 +570,19 @@ export function StudiosShowcase() {
                 key={`strip2-${work.id}-${index}`}
                 type="button"
                 onClick={() => setLightboxWork(work)}
-                className="group relative h-48 w-72 shrink-0 overflow-hidden border border-white/15 bg-navy text-left sm:h-56 sm:w-88"
+                className="group relative h-48 w-72 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-navy text-left sm:h-56 sm:w-88"
               >
-                <img
+                <UncroppedStageImage
                   src={work.src}
                   alt={work.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                  className="h-full w-full"
+                  imgClassName="p-1 transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
-                <span className="absolute left-3 top-2.5 font-mono text-[10px] tracking-widest text-orange">
-                  KDS #{String((index % 12) + 13).padStart(2, "0")}
+                <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-85" />
+                <span className="absolute left-3 top-2.5 z-20 font-mono text-[10px] tracking-widest text-orange">
+                  KDS #{String((index % 18) + 19).padStart(2, "0")}
                 </span>
-                <span className="absolute inset-x-3 bottom-2.5 truncate font-serif text-base text-white">
+                <span className="absolute inset-x-3 bottom-2.5 z-20 truncate font-serif text-base text-white">
                   {work.title}
                 </span>
               </button>
@@ -652,7 +627,7 @@ export function StudiosShowcase() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCategory(cat)}
-                    className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all ${
+                    className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] transition-all ${
                       active
                         ? "bg-orange text-white shadow-[0_10px_25px_rgba(228,83,43,0.35)]"
                         : "border border-white/15 bg-white/5 text-cream/80 hover:border-orange/60 hover:text-white"

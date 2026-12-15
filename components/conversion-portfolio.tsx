@@ -9,6 +9,7 @@ import {
   type PortfolioProject,
   type PortfolioSector,
 } from "@/lib/content";
+import { UncroppedStageImage } from "@/components/full-image";
 import { Reveal } from "@/components/reveal";
 
 const clientProfiles = [
@@ -47,26 +48,28 @@ function ProjectCaseCard({
     );
 
   return (
-    <article className="overflow-hidden border border-ink/10 bg-white shadow-[0_20px_55px_rgba(14,33,71,0.07)] transition-shadow duration-500 hover:shadow-[0_28px_75px_rgba(14,33,71,0.14)]">
+    <article className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_20px_55px_rgba(14,33,71,0.07)] transition-shadow duration-500 hover:shadow-[0_28px_75px_rgba(14,33,71,0.14)] sm:rounded-3xl">
       <div className="grid lg:grid-cols-12">
-        {/* LEFT: MULTI-PHOTO INTERACTIVE PROJECT GALLERY */}
-        <div className="flex flex-col justify-between bg-[#08132b] text-cream lg:col-span-6">
-          <div className="group relative aspect-[16/11] w-full overflow-hidden bg-[#050c1c]">
-            <img
+        {/* LEFT: MULTI-PHOTO INTERACTIVE PROJECT GALLERY (100% UNCROPPED) */}
+        <div className="flex flex-col justify-between bg-[#08132b] p-3 text-cream sm:p-4 lg:col-span-6">
+          <div
+            className="group relative cursor-pointer overflow-hidden rounded-xl bg-[#050c1c] sm:rounded-2xl"
+            onClick={() => onOpenLightbox(project, activePhoto)}
+          >
+            <UncroppedStageImage
               key={currentImg.src}
               src={currentImg.src}
               alt={`${project.title} — ${currentImg.caption}`}
-              loading="lazy"
-              onClick={() => onOpenLightbox(project, activePhoto)}
-              className="h-full w-full cursor-pointer object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              className="aspect-[4/3] w-full sm:aspect-[16/11]"
+              imgClassName="p-1 transition-transform duration-700 group-hover:scale-103"
             />
 
             {/* Top overlays */}
-            <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-              <span className="bg-orange px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-white shadow">
+            <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
+              <span className="rounded-full bg-orange px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-white shadow sm:text-[11px]">
                 Projet {project.num} · {project.gallery.length} photos
               </span>
-              <span className="bg-navy/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream backdrop-blur-sm">
+              <span className="rounded-full bg-navy/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream backdrop-blur-sm sm:text-[11px]">
                 {project.year}
               </span>
             </div>
@@ -77,22 +80,24 @@ function ProjectCaseCard({
                 <button
                   type="button"
                   aria-label="Photo précédente du projet"
-                  onClick={() =>
+                  onClick={(e) => {
+                    e.stopPropagation();
                     setActivePhoto(
                       (prev) => (prev - 1 + project.gallery.length) % project.gallery.length,
-                    )
-                  }
-                  className="absolute left-3 top-1/2 -translate-y-1/2 border border-white/25 bg-navy/80 px-3 py-2 text-sm text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange"
+                    );
+                  }}
+                  className="absolute left-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy/80 text-sm text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange"
                 >
                   ←
                 </button>
                 <button
                   type="button"
                   aria-label="Photo suivante du projet"
-                  onClick={() =>
-                    setActivePhoto((prev) => (prev + 1) % project.gallery.length)
-                  }
-                  className="absolute right-3 top-1/2 -translate-y-1/2 border border-white/25 bg-navy/80 px-3 py-2 text-sm text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActivePhoto((prev) => (prev + 1) % project.gallery.length);
+                  }}
+                  className="absolute right-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy/80 text-sm text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange"
                 >
                   →
                 </button>
@@ -100,20 +105,23 @@ function ProjectCaseCard({
             ) : null}
 
             {/* Bottom caption & fullscreen trigger */}
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-[#050c1c] via-[#050c1c]/80 to-transparent p-4 pt-12">
+            <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 bg-gradient-to-t from-[#050c1c] via-[#050c1c]/80 to-transparent p-3.5 pt-10 sm:p-4">
               <p className="text-xs leading-snug text-cream/90">{currentImg.caption}</p>
               <button
                 type="button"
-                onClick={() => onOpenLightbox(project, activePhoto)}
-                className="shrink-0 border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm hover:border-orange hover:bg-orange"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenLightbox(project, activePhoto);
+                }}
+                className="shrink-0 rounded-lg border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm hover:border-orange hover:bg-orange"
               >
                 Plein écran ⤢
               </button>
             </div>
           </div>
 
-          {/* Clickable Thumbnail Strip of Project Illustrations */}
-          <div className="flex items-center gap-2 overflow-x-auto border-t border-white/10 bg-[#061024] p-3">
+          {/* Clickable Rounded Thumbnail Strip of Project Illustrations */}
+          <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-1">
             {project.gallery.map((img, idx) => {
               const isSelected = idx === activePhoto;
               return (
@@ -122,17 +130,16 @@ function ProjectCaseCard({
                   type="button"
                   onClick={() => setActivePhoto(idx)}
                   aria-label={`Voir illustration ${idx + 1}`}
-                  className={`relative h-14 w-20 shrink-0 overflow-hidden border transition-all ${
+                  className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border transition-all ${
                     isSelected
-                      ? "scale-105 border-2 border-orange opacity-100"
-                      : "border-white/15 opacity-55 hover:opacity-90"
+                      ? "border-2 border-orange ring-2 ring-orange/30 opacity-100"
+                      : "border-white/15 opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img
+                  <UncroppedStageImage
                     src={img.src}
                     alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full"
                   />
                 </button>
               );
@@ -203,7 +210,7 @@ function ProjectCaseCard({
             <button
               type="button"
               onClick={() => onSelectForQuote(project)}
-              className="shine flex-1 bg-orange px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-[0_12px_28px_rgba(228,83,43,0.28)] transition-transform hover:-translate-y-0.5"
+              className="shine flex-1 rounded-xl bg-orange px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-[0_12px_28px_rgba(228,83,43,0.28)] transition-transform hover:-translate-y-0.5"
             >
               {project.ctaLabel} →
             </button>
@@ -211,7 +218,7 @@ function ProjectCaseCard({
               href={whatsappSimilarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-navy bg-navy px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:border-orange hover:bg-orange"
+              className="rounded-xl border border-navy bg-navy px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:border-orange hover:bg-orange"
             >
               WhatsApp en 1 clic
             </a>
@@ -476,7 +483,7 @@ export function ConversionPortfolio({ showHero = true }: { showHero?: boolean })
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSector(sec)}
-                  className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.13em] transition-all ${
+                  className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-all ${
                     active
                       ? "bg-orange text-white shadow-[0_10px_25px_rgba(228,83,43,0.3)]"
                       : "border border-ink/15 bg-white text-navy hover:border-orange"

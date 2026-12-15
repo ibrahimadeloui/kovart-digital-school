@@ -57,13 +57,13 @@ export default function KdsSchoolPage() {
           </div>
 
           <div className="hero-visual lg:col-span-5">
-            <figure className="border border-white/15 bg-white p-2">
+            <figure className="overflow-hidden rounded-2xl border border-white/15 bg-white p-2.5 shadow-xl">
               <img
                 src="/images/salle.jpg"
                 alt="Salle de cours Kovart Digital School à Houinvié"
-                className="w-full object-cover"
+                className="block h-auto w-full rounded-xl"
               />
-              <figcaption className="px-3 py-2.5 text-xs font-semibold text-navy">
+              <figcaption className="px-2 pt-3 pb-1 text-xs font-semibold text-navy">
                 Séance pratique en salle à Kovart Digital School — Houinvié, Porto-Novo.
               </figcaption>
             </figure>

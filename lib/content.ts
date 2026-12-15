@@ -933,11 +933,11 @@ export type KdsActivity = {
   audience: string;
   lead: string;
   tag: string;
-  image?: string;
+  image: string;
 };
 
 export const kdsActivities: KdsActivity[] = [
-  // 2025 (12 activités officielles)
+  // 2025 (12 activités officielles — 100% illustrées)
   {
     year: 2025,
     num: "12",
@@ -976,6 +976,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Étudiants de KDS & Formateurs",
     lead: "Koudousse Moustapha",
     tag: "Vie d’école",
+    image: "/images/studios/gnsd-photo-famille-studio.jpg",
   },
   {
     year: 2025,
@@ -1006,6 +1007,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Enfants Imole Kids",
     lead: "Koudousse Moustapha",
     tag: "Imole Kids",
+    image: "/images/studios/wt-drone-tata-somba.jpg",
   },
   {
     year: 2025,
@@ -1015,6 +1017,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Enfants Imole Kids",
     lead: "Koudousse Moustapha",
     tag: "Imole Kids",
+    image: "/images/studios/wt-beninbee-finale.jpg",
   },
   {
     year: 2025,
@@ -1024,6 +1027,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Enfants de 10 à 13 ans",
     lead: "Koudousse Moustapha",
     tag: "Imole Kids",
+    image: "/images/studios/wt-festival-jeunes-danseurs.jpg",
   },
   {
     year: 2025,
@@ -1055,7 +1059,7 @@ export const kdsActivities: KdsActivity[] = [
     tag: "Certification",
     image: "/images/evenement.jpg",
   },
-  // 2024 (8 activités officielles)
+  // 2024 (8 activités officielles — 100% illustrées)
   {
     year: 2024,
     num: "08",
@@ -1064,6 +1068,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Nouveaux bacheliers",
     lead: "Formateurs KDS",
     tag: "Rentrée",
+    image: "/images/studios/gnsd-echange-etudiants.jpg",
   },
   {
     year: 2024,
@@ -1083,6 +1088,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Grand public",
     lead: "Formateurs KDS",
     tag: "Formations Vacances",
+    image: "/images/etudiant.jpg",
   },
   {
     year: 2024,
@@ -1093,6 +1099,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Enfants Imole Kids",
     lead: "Koudousse Moustapha",
     tag: "Imole Kids",
+    image: "/images/studios/wt-beninbee-jury.jpg",
   },
   {
     year: 2024,
@@ -1102,6 +1109,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Grand public",
     lead: "Formateurs KDS",
     tag: "Atelier Pratique",
+    image: "/images/studios/gnsd-vue-ensemble-salle.jpg",
   },
   {
     year: 2024,
@@ -1111,6 +1119,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Étudiants KDS",
     lead: "Formateurs KDS",
     tag: "Sortie Terrain",
+    image: "/images/filieres.jpg",
   },
   {
     year: 2024,
@@ -1131,6 +1140,7 @@ export const kdsActivities: KdsActivity[] = [
     audience: "Nouveaux étudiants",
     lead: "Koudousse Moustapha",
     tag: "Rentrée",
+    image: "/images/formateur.jpg",
   },
 ];
 

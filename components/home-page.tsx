@@ -7,10 +7,11 @@ import {
   whatsappQuoteFor,
 } from "@/lib/content";
 import { AnimatedCounter } from "@/components/animated-counter";
+import { UncroppedStageImage } from "@/components/full-image";
 import { Gallery } from "@/components/gallery";
 import {
   HomeHeroCinema,
-  HomeStudiosShowreelSection,
+  HomePortfolioSpotlightSection,
   InteractiveFilieresExplorer,
   SpotlightPolesGrid,
 } from "@/components/home-interactive";
@@ -30,7 +31,7 @@ const ticker = [
 ];
 
 const stats = [
-  { end: 2021, suffix: "", label: "Fondation à Porto-Novo" },
+  { end: 2021, suffix: "", label: "Création à Porto-Novo" },
   { end: 7, suffix: "", label: "Filières certifiées KDS School" },
   { end: 500, suffix: "+", label: "Reportages & productions réalisés" },
   { end: 10, suffix: "/an", label: "Bourses Women Empowerment" },
@@ -41,18 +42,18 @@ export function HomePage() {
 
   return (
     <>
-      {/* 1. PRO INTERACTIVE 3D HERO */}
+      {/* 1. MOBILE-FIRST HERO WITH PORTFOLIO SPOTLIGHT */}
       <HomeHeroCinema />
 
       {/* 2. KINETIC TICKER */}
-      <div className="overflow-hidden border-y border-ink/10 bg-cream py-4">
+      <div className="overflow-hidden border-y border-ink/10 bg-cream py-3.5 sm:py-4">
         <div className="ticker" aria-hidden="true">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex items-center">
               {ticker.map((item) => (
                 <span
                   key={`${copy}-${item}`}
-                  className="flex items-center px-4 font-serif text-xl text-navy sm:px-5 sm:text-2xl"
+                  className="flex items-center px-4 font-serif text-lg text-navy sm:px-5 sm:text-2xl"
                 >
                   {item}
                   <span className="ml-4 text-orange sm:ml-5">/</span>
@@ -69,10 +70,10 @@ export function HomePage() {
           {stats.map((stat, idx) => (
             <Reveal key={stat.label} delay={idx * 75}>
               <div className="border-l-2 border-orange pl-4 sm:pl-6">
-                <p className="font-serif text-4xl text-navy sm:text-5xl">
+                <p className="font-serif text-3xl text-navy sm:text-5xl">
                   <AnimatedCounter end={stat.end} suffix={stat.suffix} />
                 </p>
-                <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-ink/65">
+                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/65 sm:text-xs">
                   {stat.label}
                 </p>
               </div>
@@ -81,14 +82,17 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. LES 3 PÔLES COMPLÉMENTAIRES (MAGNETIC SPOTLIGHT CARDS) */}
+      {/* 4. PORTFOLIO EN PLEINE LUMIÈRE SUR L'ACCUEIL */}
+      <HomePortfolioSpotlightSection />
+
+      {/* 5. LES 3 PÔLES COMPLÉMENTAIRES */}
       <section id="poles" className="px-4 py-16 sm:px-6 md:px-8 lg:py-24">
         <div className="mx-auto max-w-[1440px]">
           <Reveal className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              01 — L’écosystème Kovart Digital
+              02 — L’écosystème Kovart Digital
             </p>
-            <h2 className="mt-3 font-serif text-4xl leading-[1.05] tracking-[-0.03em] text-navy md:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl leading-[1.08] tracking-[-0.03em] text-navy sm:text-5xl md:text-6xl">
               Production, formation et visibilité sous un même toit.
             </h2>
           </Reveal>
@@ -97,99 +101,22 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. SHOWREEL PARALLAX KDS STUDIOS (WETRANSFER MASTERPIECES) */}
-      <HomeStudiosShowreelSection />
-
-      {/* 6. LE FONDATEUR & PDG : KOUDOUSSE MOUSTAPHA */}
-      <section id="fondateur" className="bg-cream px-4 py-16 sm:px-6 md:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md">
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-3 -right-3 h-full w-full border-2 border-orange/60"
-              />
-              <figure className="relative border-2 border-navy bg-white p-2.5 shadow-[0_24px_60px_rgba(14,33,71,0.16)]">
-                <div className="overflow-hidden bg-navy">
-                  <img
-                    src={ceoBio.portraitSrc}
-                    alt={ceoBio.portraitAlt}
-                    className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-                <figcaption className="px-3 py-3 text-navy">
-                  <p className="font-serif text-xl font-semibold">{ceoBio.name}</p>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
-                    Fondateur de Kovart Digital Studios · Promoteur de KDS School
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-          </Reveal>
-
-          <Reveal className="lg:col-span-7" delay={100}>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              03 — Vision & Leadership
-            </p>
-            <h2 className="mt-3 font-serif text-4xl leading-[1.05] tracking-[-0.03em] text-navy md:text-6xl">
-              Koudousse Moustapha, de la passion à la transmission.
-            </h2>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy/75">
-              {ceoBio.titles.join(" · ")}
-            </p>
-            <p className="mt-5 text-base leading-relaxed text-ink/85 md:text-lg">
-              {ceoBio.intro}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-ink/80">
-              Lauréat du{" "}
-              <strong>
-                Prix du meilleur photographe de l’Union européenne au Bénin (2022)
-              </strong>{" "}
-              et du <strong>Prix international François Sergy (2023)</strong> en
-              photojournalisme, il a initié le programme de bourses{" "}
-              <strong>Women Empowerment</strong> (10 jeunes femmes formées gratuitement chaque
-              année en photographie, vidéographie et graphisme design).
-            </p>
-
-            <blockquote className="mt-6 border-l-4 border-orange bg-white p-5 font-serif text-lg text-navy italic shadow-sm">
-              « Une passion peut devenir un métier, un métier peut devenir une entreprise et
-              une entreprise peut devenir le point de départ d’une industrie. »
-            </blockquote>
-
-            <div className="mt-7 flex flex-wrap gap-3.5">
-              <Link
-                href="/a-propos"
-                className="shine bg-navy px-6 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-orange"
-              >
-                Lire la biographie complète →
-              </Link>
-              <Link
-                href="/kds-school"
-                className="border border-navy/25 px-6 py-3.5 text-sm font-semibold text-navy transition-colors hover:border-orange hover:text-orange"
-              >
-                Programme Women Empowerment
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. LES 7 FILIÈRES INTERACTIVES KDS SCHOOL */}
-      <section id="filieres" className="bg-paper px-4 py-16 sm:px-6 md:px-8 lg:py-24">
+      {/* 6. LES 7 FILIÈRES INTERACTIVES KDS SCHOOL */}
+      <section id="filieres" className="bg-cream px-4 py-16 sm:px-6 md:px-8 lg:py-24">
         <div className="mx-auto max-w-[1440px]">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
+          <div className="grid items-end gap-6 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-                04 — Kovart Digital School
+                03 — Kovart Digital School
               </p>
-              <h2 className="mt-4 max-w-[15ch] font-serif text-4xl leading-[1.05] tracking-[-0.03em] text-navy md:text-6xl">
-                Sept filières interactives pour bâtir votre métier.
+              <h2 className="mt-3 max-w-[16ch] font-serif text-3xl leading-[1.06] tracking-[-0.03em] text-navy sm:text-5xl md:text-6xl">
+                Sept filières pour bâtir votre métier.
               </h2>
             </Reveal>
             <Reveal className="lg:col-span-5" delay={80}>
-              <p className="max-w-md text-ink/75">
-                Survolez ou sélectionnez une filière pour explorer ses modules pratiques et un
-                aperçu concret de nos productions à Porto-Novo.
+              <p className="max-w-md text-sm text-ink/75 sm:text-base">
+                Sélectionnez une filière pour explorer ses modules pratiques et un aperçu de nos
+                productions réalisées à Porto-Novo.
               </p>
             </Reveal>
           </div>
@@ -198,14 +125,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. LES 6 PACKS COMMERCIAUX PHARES */}
-      <section className="bg-cream px-4 py-16 sm:px-6 md:px-8 lg:py-24">
+      {/* 7. LES 6 PACKS COMMERCIAUX PHARES */}
+      <section className="bg-paper px-4 py-16 sm:px-6 md:px-8 lg:py-24">
         <div className="mx-auto max-w-[1440px]">
           <Reveal className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              05 — Nos Offres Phares
+              04 — Nos Offres Phares
             </p>
-            <h2 className="mt-3 font-serif text-4xl tracking-[-0.03em] text-navy md:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl tracking-[-0.03em] text-navy sm:text-5xl md:text-6xl">
               Six solutions clés en main.
             </h2>
           </Reveal>
@@ -213,7 +140,7 @@ export function HomePage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {packsPhares.map((pack, idx) => (
               <Reveal key={pack.num} delay={(idx % 3) * 75}>
-                <article className="group flex h-full flex-col justify-between border border-ink/10 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-orange/60 hover:shadow-[0_22px_50px_rgba(14,33,71,0.1)]">
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-ink/10 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-orange/60 hover:shadow-[0_22px_50px_rgba(14,33,71,0.1)]">
                   <div>
                     <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em]">
                       <span className="text-orange">{pack.pole}</span>
@@ -249,22 +176,63 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. RAIL D'IMAGES EN MOUVEMENT */}
-      <section className="bg-paper py-12 lg:py-16" aria-label="Images de l’école et du studio">
-        <div className="mx-auto mb-6 flex max-w-[1440px] items-end justify-between gap-4 px-4 sm:px-6 md:px-8">
-          <div>
+      {/* 8. À PROPOS DE KDS & DU FONDATEUR (APERÇU ÉQUILIBRÉ) */}
+      <section id="fondateur" className="bg-cream px-4 py-16 sm:px-6 md:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-5">
+            <figure className="mx-auto max-w-md overflow-hidden rounded-2xl border border-ink/10 bg-white p-3 shadow-[0_24px_60px_rgba(14,33,71,0.14)]">
+              <img
+                src={ceoBio.portraitSrc}
+                alt={ceoBio.portraitAlt}
+                className="block h-auto w-full rounded-xl"
+              />
+              <figcaption className="px-2 pt-3 pb-1 text-navy">
+                <p className="font-serif text-xl font-semibold">{ceoBio.name}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
+                  Fondateur de Kovart Digital Studios · Promoteur de KDS School
+                </p>
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <Reveal className="lg:col-span-7" delay={100}>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              En mouvement
+              05 — À propos de KDS & Direction
             </p>
-            <h2 className="mt-2 font-serif text-3xl text-navy md:text-5xl">
-              La vie à Kovart Digital School.
+            <h2 className="mt-3 font-serif text-3xl leading-[1.06] tracking-[-0.03em] text-navy sm:text-5xl md:text-6xl">
+              Une institution bâtie pour élever l’image et former la relève.
             </h2>
-          </div>
+            <p className="mt-5 text-base leading-relaxed text-ink/85 md:text-lg">
+              Basée à Porto-Novo (Quartier Houinvié), <strong>Kovart Digital</strong> associe
+              l’exigence d’un studio de production primé à l’international et la pédagogie de
+              terrain d’un centre de formation ouvert aux jeunes talents et aux femmes (programme{" "}
+              <strong>Women Empowerment</strong>).
+            </p>
+
+            <blockquote className="mt-6 rounded-2xl border-l-4 border-orange bg-white p-5 font-serif text-lg text-navy italic shadow-sm">
+              « Une passion peut devenir un métier, un métier peut devenir une entreprise et
+              une entreprise peut devenir le point de départ d’une industrie. »
+            </blockquote>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                href="/a-propos"
+                className="shine rounded-xl bg-navy px-6 py-3.5 text-center text-sm font-semibold text-cream transition-colors hover:bg-orange"
+              >
+                Découvrir KDS & le parcours du fondateur →
+              </Link>
+              <Link
+                href="/kds-school"
+                className="rounded-xl border border-navy/25 px-6 py-3.5 text-center text-sm font-semibold text-navy transition-colors hover:border-orange hover:text-orange"
+              >
+                Programme Women Empowerment
+              </Link>
+            </div>
+          </Reveal>
         </div>
-        <ImageRail />
       </section>
 
-      {/* 10. ACTIVITÉS RÉCENTES 2024-2025 */}
+      {/* 9. ACTIVITÉS RÉCENTES ILLUSTRÉES 2024-2025 */}
       <section className="bg-sand px-4 py-16 sm:px-6 md:px-8 lg:py-24">
         <div className="mx-auto max-w-[1440px]">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -272,7 +240,7 @@ export function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
                 06 — Temps Forts 2024 & 2025
               </p>
-              <h2 className="mt-2 font-serif text-4xl text-navy md:text-5xl">
+              <h2 className="mt-2 font-serif text-3xl text-navy sm:text-5xl">
                 Une vie académique et sociale intense.
               </h2>
             </Reveal>
@@ -280,22 +248,31 @@ export function HomePage() {
               href="/actualites"
               className="text-sm font-semibold text-navy underline decoration-orange decoration-2 underline-offset-4 hover:text-orange"
             >
-              Voir les 20 activités documentées →
+              Voir les 20 activités illustrées →
             </Link>
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {recentActivities.map((act, idx) => (
               <Reveal key={`${act.year}-${act.num}`} delay={idx * 70}>
-                <article className="flex h-full flex-col justify-between border border-ink/10 bg-white p-5 transition-transform duration-500 hover:-translate-y-1.5">
+                <article className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white p-3.5 shadow-sm transition-transform duration-500 hover:-translate-y-1.5">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
-                      {act.date}
-                    </span>
-                    <h3 className="mt-2 font-serif text-xl text-navy">{act.title}</h3>
-                    <p className="mt-2 text-xs text-ink/70">Public : {act.audience}</p>
+                    <UncroppedStageImage
+                      src={act.image}
+                      alt={act.title}
+                      className="aspect-[16/10] w-full rounded-xl"
+                    />
+                    <div className="px-1.5 pt-3.5">
+                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
+                        {act.date}
+                      </span>
+                      <h3 className="mt-1.5 font-serif text-lg leading-snug text-navy sm:text-xl">
+                        {act.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs text-ink/70">Public : {act.audience}</p>
+                    </div>
                   </div>
-                  <p className="mt-4 border-t border-ink/10 pt-3 text-xs font-semibold text-navy">
+                  <p className="mt-4 border-t border-ink/10 px-1.5 pt-3 text-xs font-semibold text-navy">
                     {act.tag}
                   </p>
                 </article>
@@ -305,14 +282,29 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 11. GALERIE */}
+      {/* 10. RAIL D'IMAGES EN MOUVEMENT */}
+      <section className="bg-paper py-12 lg:py-16" aria-label="Images de l’école et du studio">
+        <div className="mx-auto mb-6 flex max-w-[1440px] items-end justify-between gap-4 px-4 sm:px-6 md:px-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
+              En mouvement
+            </p>
+            <h2 className="mt-2 font-serif text-3xl text-navy md:text-5xl">
+              Chaque image, en entier.
+            </h2>
+          </div>
+        </div>
+        <ImageRail />
+      </section>
+
+      {/* 11. GALERIE CAMPUS */}
       <section id="galerie" className="bg-cream px-4 py-16 sm:px-6 md:px-8 lg:py-24">
         <div className="mx-auto max-w-[1440px]">
           <Reveal className="mb-10 md:mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
               07 — Galerie Campus
             </p>
-            <h2 className="mt-4 max-w-[18ch] font-serif text-4xl tracking-[-0.03em] text-navy md:text-6xl">
+            <h2 className="mt-3 max-w-[18ch] font-serif text-3xl tracking-[-0.03em] text-navy sm:text-5xl md:text-6xl">
               La maison, les cours, les reportages et promotions.
             </h2>
           </Reveal>
@@ -328,27 +320,27 @@ export function HomePage() {
           </p>
           <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <h2 className="max-w-[13ch] font-serif text-[clamp(2.5rem,6.5vw,5.2rem)] leading-[0.95] tracking-[-0.03em] text-white">
+              <h2 className="max-w-[13ch] font-serif text-[clamp(2.2rem,6.5vw,5rem)] leading-[0.95] tracking-[-0.03em] text-white">
                 Un projet ou une inscription ?
               </h2>
               <a
                 href={`tel:${site.phoneTel}`}
-                className="mt-7 block font-serif text-[clamp(2.2rem,5.5vw,4.4rem)] tracking-tight text-white hover:text-orange"
+                className="mt-6 block font-serif text-[clamp(2rem,5.5vw,4.2rem)] tracking-tight text-white hover:text-orange"
               >
                 {site.phoneDisplay}
               </a>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
-                  href="/contact"
-                  className="shine bg-orange px-6 py-3.5 text-sm font-semibold text-white"
+                  href="/realisations#devis-express"
+                  className="shine rounded-xl bg-orange px-6 py-3.5 text-center text-sm font-semibold text-white"
                 >
-                  Demander un devis / S’inscrire
+                  Demander un devis gratuit
                 </Link>
                 <a
                   href={site.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-white/30 px-6 py-3.5 text-sm font-semibold text-white hover:border-orange"
+                  className="rounded-xl border border-white/30 px-6 py-3.5 text-center text-sm font-semibold text-white hover:border-orange"
                 >
                   WhatsApp direct
                 </a>
@@ -356,17 +348,17 @@ export function HomePage() {
                   href={site.maps}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-white/20 px-6 py-3.5 text-sm font-semibold text-cream/85 hover:border-white"
+                  className="rounded-xl border border-white/20 px-6 py-3.5 text-center text-sm font-semibold text-cream/85 hover:border-white"
                 >
                   Itinéraire Google Maps
                 </a>
               </div>
             </div>
-            <address className="border border-white/15 bg-white/5 p-6 not-italic sm:p-8 lg:col-span-5">
+            <address className="rounded-2xl border border-white/15 bg-white/5 p-6 not-italic sm:p-8 lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
                 Siège & Campus
               </p>
-              <p className="mt-4 font-serif text-3xl leading-snug text-white">
+              <p className="mt-4 font-serif text-2xl leading-snug text-white sm:text-3xl">
                 {site.address[0]}
               </p>
               <p className="mt-3 leading-relaxed text-cream/75">

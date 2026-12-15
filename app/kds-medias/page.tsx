@@ -52,13 +52,13 @@ export default function KdsMediasPage() {
           </div>
 
           <div className="hero-visual lg:col-span-5">
-            <figure className="border border-white/15 bg-white p-2">
+            <figure className="overflow-hidden rounded-2xl border border-white/15 bg-white p-2.5 shadow-xl">
               <img
                 src="/images/studios/gnsd-demo-mobile.jpg"
                 alt="Stratégie mobile et communication digitale à KDS"
-                className="w-full object-cover"
+                className="block h-auto w-full rounded-xl"
               />
-              <figcaption className="px-3 py-2.5 text-xs font-semibold text-navy">
+              <figcaption className="px-2 pt-3 pb-1 text-xs font-semibold text-navy">
                 Stratégie éditoriale, social media et formats digitaux par KDS Medias.
               </figcaption>
             </figure>

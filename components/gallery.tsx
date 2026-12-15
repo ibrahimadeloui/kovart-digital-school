@@ -42,10 +42,10 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => setIndex(photoIndex)}
-              className="shot group block w-full bg-white text-left"
+              className="shot group block w-full overflow-hidden rounded-2xl border border-ink/10 bg-white p-3 text-left shadow-sm"
             >
-              <img src={photo.src} alt={photo.alt} className="shot-photo" />
-              <span className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-navy">
+              <img src={photo.src} alt={photo.alt} className="shot-photo rounded-xl" />
+              <span className="flex items-center justify-between gap-3 px-2 pt-3 pb-1 text-sm text-navy">
                 <span className="font-medium">{photo.caption}</span>
                 <span className="text-xs uppercase tracking-[0.16em] text-ink/45 transition-transform group-hover:translate-x-1">
                   Voir
