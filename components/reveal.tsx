@@ -16,7 +16,10 @@ export function Reveal({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node) {
+      setVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -24,17 +27,23 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.04, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0, rootMargin: "0px 0px 80px 0px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+
+    // Fallback safety so mobile fast scrolling never leaves sections invisible
+    const fallback = window.setTimeout(() => setVisible(true), 900);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${visible ? "reveal-in" : ""} ${className}`}
+      style={{ transitionDelay: `${Math.min(delay, 180)}ms` }}
+      className={`reveal min-w-0 ${visible ? "reveal-in" : ""} ${className}`}
     >
       {children}
     </div>

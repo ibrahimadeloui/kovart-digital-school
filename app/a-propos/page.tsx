@@ -213,7 +213,8 @@ export default function AProposPage() {
                     <UncroppedStageImage
                       src={poleImages[pole.slug] ?? "/images/salle.jpg"}
                       alt={pole.name}
-                      className="mb-5 aspect-[16/10] w-full rounded-xl"
+                      className="mb-5 w-full rounded-xl"
+                      imgClassName="rounded-xl"
                     />
                     <div className="flex items-center justify-between">
                       <span className="font-serif text-2xl text-orange">{pole.num}</span>
@@ -266,7 +267,8 @@ export default function AProposPage() {
                   <UncroppedStageImage
                     src={item.src}
                     alt={item.cap}
-                    className="aspect-[16/11] w-full rounded-xl"
+                    className="w-full rounded-xl"
+                    imgClassName="rounded-xl"
                   />
                   <figcaption className="px-2 pt-3 pb-1 text-xs font-medium text-navy">
                     {item.cap}

@@ -7,7 +7,7 @@ export function Logo({
   return (
     <span className="inline-flex items-center overflow-hidden rounded-2xl bg-white px-3 py-1.5 shadow-md ring-1 ring-black/5">
       <img
-        src="/images/kds-logo-official.png"
+        src="/images/logo-kds-new.png"
         alt="KDS — Kovart Digital School"
         className={className}
       />

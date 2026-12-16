@@ -44,16 +44,16 @@ export function ActivitiesTimeline() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
         {items.map((act, idx) => (
           <Reveal key={`${act.year}-${act.num}`} delay={(idx % 2) * 70}>
-            <article className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_12px_35px_rgba(14,33,71,0.06)]">
+            <article className="flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_12px_35px_rgba(14,33,71,0.06)]">
               <div className="p-3 pb-0">
                 <UncroppedStageImage
                   src={act.image}
                   alt={act.title}
-                  className="aspect-[16/10] w-full rounded-xl"
-                  imgClassName="transition-transform duration-700 hover:scale-103"
+                  className="w-full rounded-xl"
+                  imgClassName="rounded-xl transition-transform duration-700 hover:scale-103"
                 />
               </div>
 

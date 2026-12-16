@@ -114,18 +114,24 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  filter: blur(8px);
+  transform: translateY(14px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.8s ease;
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-in {
   opacity: 1;
   transform: none;
-  filter: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .rail {
@@ -141,7 +147,8 @@ body {
 
 .rail-card {
   display: flex;
-  width: min(78vw, 420px);
+  width: auto;
+  flex-shrink: 0;
   flex-direction: column;
   background: #fff;
   box-shadow: 0 16px 40px rgba(14, 33, 71, 0.08);
@@ -149,10 +156,11 @@ body {
 
 .rail-photo {
   display: block;
-  width: 100%;
-  height: 280px;
+  height: 250px;
+  width: auto;
+  max-width: 82vw;
   object-fit: contain;
-  background: #0e2147;
+  background: #faf7f2;
 }
 
 .rail-card figcaption {
@@ -457,12 +465,9 @@ body {
 }
 
 @media (max-width: 640px) {
-  .rail-card {
-    width: 82vw;
-  }
-
   .rail-photo {
-    height: 220px;
+    height: 195px;
+    max-width: 84vw;
   }
 }
 

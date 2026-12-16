@@ -216,11 +216,10 @@ export function StudiosShowcase() {
 
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 sm:px-6 md:px-8 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-6">
-            <div className="hero-line inline-flex flex-wrap items-center gap-3 border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cream backdrop-blur-sm">
-              <span className="rec-dot h-2.5 w-2.5 rounded-full bg-orange" />
+            <div className="hero-line inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cream backdrop-blur-sm sm:text-xs">
+              <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
               <span>REC · KDS STUDIOS</span>
-              <span className="text-cream/40">|</span>
-              <span className="text-orange">PORTO-NOVO, BÉNIN</span>
+              <span className="text-orange">· PORTO-NOVO</span>
             </div>
 
             <h1 className="mt-6 font-serif text-[clamp(2.6rem,6.5vw,5.6rem)] leading-[0.94] tracking-[-0.035em] text-white">
@@ -319,19 +318,20 @@ export function StudiosShowcase() {
                 </div>
 
                 {/* Uncropped Photos */}
-                <UncroppedStageImage
-                  key={heroHighlights[heroSlide].src}
-                  src={heroHighlights[heroSlide].src}
-                  alt={heroHighlights[heroSlide].title}
-                  className="aspect-[16/11] w-full"
-                  imgClassName="p-2"
-                />
+                <div className="flex items-center justify-center bg-[#061024] p-2">
+                  <img
+                    key={heroHighlights[heroSlide].src}
+                    src={heroHighlights[heroSlide].src}
+                    alt={heroHighlights[heroSlide].title}
+                    className="mx-auto block h-auto max-h-[300px] w-full rounded-xl object-contain sm:max-h-[360px]"
+                  />
+                </div>
 
                 <div className="border-t border-white/10 bg-[#061024] px-4 pt-3 pb-1">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-orange">
                     {heroHighlights[heroSlide].project}
                   </p>
-                  <p className="mt-0.5 truncate font-serif text-lg text-white sm:text-xl">
+                  <p className="mt-0.5 font-serif text-base leading-snug text-white break-words sm:text-xl">
                     {heroHighlights[heroSlide].title}
                   </p>
                 </div>
@@ -419,8 +419,42 @@ export function StudiosShowcase() {
             </div>
           </div>
 
-          {/* 3D Coverflow Stage */}
-          <div className="perspective-stage relative mt-10 flex h-[390px] items-center justify-center sm:h-[490px] lg:h-[540px]">
+          {/* Mobile Single-Card Responsive Stage (< 640px) — Zero edge clipping */}
+          {activeStageWork ? (
+            <div className="mt-8 sm:hidden">
+              <div
+                onClick={() => setLightboxWork(activeStageWork)}
+                className="cursor-pointer overflow-hidden rounded-2xl border border-orange bg-[#0c1b3b] p-3 shadow-2xl"
+              >
+                <div className="flex items-center justify-between gap-2 pb-2.5">
+                  <span className="rounded-full bg-orange px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+                    {activeStageWork.category}
+                  </span>
+                  <span className="font-mono text-xs text-cream/70">
+                    {String(stageIndex + 1).padStart(2, "0")} / {String(stageWorks.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="overflow-hidden rounded-xl bg-[#060f22]">
+                  <img
+                    src={activeStageWork.src}
+                    alt={activeStageWork.title}
+                    className="mx-auto block h-auto max-h-[320px] w-full rounded-xl object-contain"
+                  />
+                </div>
+                <h3 className="mt-3 font-serif text-xl leading-snug text-white break-words">
+                  {activeStageWork.title}
+                </h3>
+                {autoPlay ? (
+                  <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                    <div key={stageIndex} className="stage-progress h-full w-full bg-orange" />
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
+          {/* Desktop/Tablet 3D Coverflow Stage (>= 640px) */}
+          <div className="perspective-stage relative mt-10 hidden h-[470px] items-center justify-center sm:flex lg:h-[530px]">
             {stageWorks.map((work, idx) => {
               let offset = idx - stageIndex;
               const half = Math.floor(stageWorks.length / 2);
@@ -540,19 +574,15 @@ export function StudiosShowcase() {
                 key={`strip1-${work.id}-${index}`}
                 type="button"
                 onClick={() => setLightboxWork(work)}
-                className="group relative h-48 w-72 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-navy text-left sm:h-56 sm:w-88"
+                className="group relative flex shrink-0 flex-col overflow-hidden rounded-xl border border-white/15 bg-[#091632] p-1.5 text-left"
               >
-                <UncroppedStageImage
+                <img
                   src={work.src}
                   alt={work.title}
-                  className="h-full w-full"
-                  imgClassName="p-1 transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  className="block h-44 w-auto max-w-[78vw] rounded-lg object-contain transition-transform duration-700 group-hover:scale-103 sm:h-52"
                 />
-                <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-85" />
-                <span className="absolute left-3 top-2.5 z-20 font-mono text-[10px] tracking-widest text-orange">
-                  RAW #{String((index % 18) + 1).padStart(2, "0")}
-                </span>
-                <span className="absolute inset-x-3 bottom-2.5 z-20 truncate font-serif text-base text-white">
+                <span className="mt-1.5 max-w-[240px] truncate px-1 font-serif text-xs text-white sm:text-sm">
                   {work.title}
                 </span>
               </button>
@@ -570,19 +600,15 @@ export function StudiosShowcase() {
                 key={`strip2-${work.id}-${index}`}
                 type="button"
                 onClick={() => setLightboxWork(work)}
-                className="group relative h-48 w-72 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-navy text-left sm:h-56 sm:w-88"
+                className="group relative flex shrink-0 flex-col overflow-hidden rounded-xl border border-white/15 bg-[#091632] p-1.5 text-left"
               >
-                <UncroppedStageImage
+                <img
                   src={work.src}
                   alt={work.title}
-                  className="h-full w-full"
-                  imgClassName="p-1 transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  className="block h-44 w-auto max-w-[78vw] rounded-lg object-contain transition-transform duration-700 group-hover:scale-103 sm:h-52"
                 />
-                <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-85" />
-                <span className="absolute left-3 top-2.5 z-20 font-mono text-[10px] tracking-widest text-orange">
-                  KDS #{String((index % 18) + 19).padStart(2, "0")}
-                </span>
-                <span className="absolute inset-x-3 bottom-2.5 z-20 truncate font-serif text-base text-white">
+                <span className="mt-1.5 max-w-[240px] truncate px-1 font-serif text-xs text-white sm:text-sm">
                   {work.title}
                 </span>
               </button>

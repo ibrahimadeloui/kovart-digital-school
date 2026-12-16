@@ -4,27 +4,26 @@ export function UncroppedStageImage({
   className = "",
   imgClassName = "",
   loading = "lazy",
+  dark = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   imgClassName?: string;
   loading?: "lazy" | "eager";
+  dark?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-[#071126] ${className}`}>
-      <img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        loading={loading}
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-xl"
-      />
+    <div
+      className={`flex w-full items-center justify-center overflow-hidden ${
+        dark ? "bg-[#060f22]" : "bg-cream/60"
+      } ${className}`}
+    >
       <img
         src={src}
         alt={alt}
         loading={loading}
-        className={`relative z-10 h-full w-full object-contain ${imgClassName}`}
+        className={`block h-auto max-h-[400px] w-full object-contain ${imgClassName}`}
       />
     </div>
   );

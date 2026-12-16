@@ -9,7 +9,6 @@ import {
   site,
   whatsappFor,
 } from "@/lib/content";
-import { UncroppedStageImage } from "@/components/full-image";
 import { Reveal } from "@/components/reveal";
 
 type SpotlightFilter = "Tout" | "Photo" | "Drone" | "Studio" | "Événements";
@@ -45,7 +44,7 @@ const spotlightItems = [
   {
     id: "projet-festival-masques",
     filter: "Événements" as const,
-    categoryBadge: "GRANDS ÉVÉNEMENTS & LIVE",
+    categoryBadge: "GRANDS ÉVÉNEMENTS",
     shortLabel: "Festival & Live",
     title: "Couverture officielle du Festival des Masques & concerts live",
     src: "/images/studios/wt-festival-zangbeto.jpg",
@@ -63,7 +62,7 @@ const spotlightItems = [
   {
     id: "projet-beninbee-institutionnel",
     filter: "Événements" as const,
-    categoryBadge: "REPORTAGE INSTITUTIONNEL",
+    categoryBadge: "INSTITUTIONNEL",
     shortLabel: "Institutionnel",
     title: "Couverture officielle BeninBee, ONG & conférences nationales",
     src: "/images/studios/wt-beninbee-finale.jpg",
@@ -111,7 +110,6 @@ export function HomeHeroCinema() {
       onMouseMove={handleMouseMove}
       className="hero-grid-bg relative overflow-hidden bg-navy pt-20 pb-12 text-cream sm:pt-24 lg:pt-28 lg:pb-20"
     >
-      {/* Dynamic cursor spotlight & ambient aurora */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
@@ -121,85 +119,54 @@ export function HomeHeroCinema() {
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1440px] items-center gap-8 px-3.5 sm:px-6 md:px-8 lg:grid-cols-12 lg:gap-12">
-        {/* PORTFOLIO À LA UNE — FIRST ON MOBILE (exact match to mockup!), RIGHT COLUMN ON DESKTOP */}
+        {/* PORTFOLIO À LA UNE — 100% RESPONSIVE (NO TEXT OVERLAPPING PHOTO, NO SCROLLBAR) */}
         <div className="order-1 min-w-0 lg:order-2 lg:col-span-7">
-          <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#071126] shadow-[0_28px_80px_rgba(0,0,0,0.55)] sm:rounded-3xl">
-            {/* Main Portfolio Spotlight Stage — Full Image Displayed Entirely */}
-            <div className="relative">
-              <UncroppedStageImage
+          <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#071126] p-3.5 shadow-[0_28px_80px_rgba(0,0,0,0.55)] sm:rounded-3xl sm:p-5">
+            {/* Top Badge Bar (Never wraps over photo!) */}
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream sm:text-[11px]">
+                <span className="text-amber-400">★</span>
+                <span>Projet à la une</span>
+              </span>
+              <span className="rounded-full bg-orange/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-orange sm:text-[11px]">
+                {current.categoryBadge}
+              </span>
+            </div>
+
+            {/* Full Uncovered & Uncropped Photo */}
+            <div className="overflow-hidden rounded-xl bg-[#050c1d]">
+              <img
                 key={current.src}
                 src={current.src}
                 alt={current.title}
                 loading="eager"
-                className="aspect-[4/3] w-full sm:aspect-[16/10]"
-                imgClassName="p-1 sm:p-2"
+                className="mx-auto block h-auto max-h-[300px] w-full object-contain sm:max-h-[380px]"
               />
-
-              {/* Subtle gradient overlay for readable typography */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#050c1d] via-[#050c1d]/55 to-[#050c1d]/25"
-              />
-
-              {/* Top Pill: ★ PROJET À LA UNE */}
-              <div className="absolute left-3.5 right-3.5 top-3.5 z-20 flex items-center justify-between gap-2 sm:left-5 sm:right-5 sm:top-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-[11px]">
-                  <span className="text-amber-400">★</span>
-                  <span>PROJET À LA UNE</span>
-                  <span className="text-cream/40">·</span>
-                  <span className="text-orange">{current.categoryBadge}</span>
-                </span>
-              </div>
-
-              {/* Bottom Editorial Info + White Rounded CTA */}
-              <div className="absolute inset-x-3.5 bottom-3.5 z-20 sm:inset-x-5 sm:bottom-5">
-                <h2 className="max-w-xl font-serif text-2xl leading-[1.08] text-white drop-shadow sm:text-3xl md:text-4xl">
-                  {current.title}
-                </h2>
-                <p className="mt-2 text-[11px] font-medium text-cream/85 sm:text-xs">
-                  <span className="font-semibold uppercase tracking-[0.14em] text-orange">
-                    DISTINCTIONS INTERNATIONALES —{" "}
-                  </span>
-                  Lauréat UE 2022 · Prix François Sergy 2023
-                </p>
-
-                <div className="mt-3.5 flex items-center gap-3">
-                  <Link
-                    href={current.href}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-navy shadow-lg transition-all hover:bg-orange hover:text-white sm:px-5"
-                  >
-                    <span>Voir le projet</span>
-                    <span>→</span>
-                  </Link>
-                </div>
-              </div>
             </div>
 
-            {/* Filter Pills + Counter + Prev/Next + Rounded Thumbnails Strip */}
-            <div className="border-t border-white/10 bg-[#060f22] p-3.5 sm:p-5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                  {spotlightFilters.map((tab) => {
-                    const isAct = filter === tab;
-                    return (
-                      <button
-                        key={tab}
-                        type="button"
-                        onClick={() => setFilter(tab)}
-                        className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${
-                          isAct
-                            ? "border border-white/30 bg-white/15 text-white"
-                            : "border border-white/10 bg-transparent text-cream/65 hover:text-white"
-                        }`}
-                      >
-                        {tab}
-                      </button>
-                    );
-                  })}
-                </div>
+            {/* Clean Responsive Text & CTA Below Photo */}
+            <div className="mt-4">
+              <h2 className="font-serif text-xl leading-snug text-white break-words sm:text-2xl md:text-3xl">
+                {current.title}
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-cream/80">
+                <span className="font-semibold uppercase tracking-[0.12em] text-orange">
+                  Distinctions internationales —{" "}
+                </span>
+                Lauréat UE 2022 · Prix François Sergy 2023
+              </p>
 
-                <div className="flex shrink-0 items-center gap-2 text-xs">
-                  <span className="font-mono text-[11px] text-cream/70">
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  href={current.href}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-navy shadow transition-colors hover:bg-orange hover:text-white sm:px-5"
+                >
+                  <span>Voir le projet</span>
+                  <span>→</span>
+                </Link>
+
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="font-mono text-xs text-cream/75">
                     <span className="text-orange">
                       {String(activeIndex + 1).padStart(2, "0")}
                     </span>{" "}
@@ -213,7 +180,7 @@ export function HomeHeroCinema() {
                         (prev) => (prev - 1 + visibleItems.length) % visibleItems.length,
                       )
                     }
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-cream hover:border-orange hover:text-orange"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-sm text-cream hover:border-orange hover:text-orange"
                   >
                     ‹
                   </button>
@@ -223,15 +190,37 @@ export function HomeHeroCinema() {
                     onClick={() =>
                       setActiveIndex((prev) => (prev + 1) % visibleItems.length)
                     }
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-cream hover:border-orange hover:text-orange"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-sm text-cream hover:border-orange hover:text-orange"
                   >
                     ›
                   </button>
                 </div>
               </div>
+            </div>
 
-              {/* Rounded Thumbnails Row matching the mockup */}
-              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5">
+            {/* Wrapping Filter Pills (Zero Scrollbar!) + Responsive 2/3/6-Col Thumbnails */}
+            <div className="mt-4 border-t border-white/10 pt-3.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {spotlightFilters.map((tab) => {
+                  const isAct = filter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setFilter(tab)}
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-all ${
+                        isAct
+                          ? "bg-orange text-white"
+                          : "border border-white/15 bg-white/5 text-cream/75 hover:text-white"
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6">
                 {spotlightItems.map((item) => {
                   const isCurrent = item.id === current.id;
                   return (
@@ -243,22 +232,23 @@ export function HomeHeroCinema() {
                         const idx = spotlightItems.findIndex((x) => x.id === item.id);
                         setActiveIndex(idx >= 0 ? idx : 0);
                       }}
-                      className={`group relative overflow-hidden rounded-xl border text-left transition-all ${
+                      className={`group flex flex-col overflow-hidden rounded-xl border bg-[#050c1d] text-left transition-all ${
                         isCurrent
                           ? "border-2 border-orange ring-2 ring-orange/30"
-                          : "border-white/15 opacity-75 hover:opacity-100"
+                          : "border-white/15 opacity-80 hover:opacity-100"
                       }`}
                     >
-                      <UncroppedStageImage
-                        src={item.src}
-                        alt={item.shortLabel}
-                        className="aspect-[16/11] w-full"
-                      />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-2 py-1.5">
-                        <span className="block truncate text-[10px] font-semibold text-white">
-                          {item.shortLabel}
-                        </span>
+                      <div className="flex h-16 w-full items-center justify-center overflow-hidden bg-[#050c1d] p-1">
+                        <img
+                          src={item.src}
+                          alt={item.shortLabel}
+                          loading="lazy"
+                          className="max-h-full max-w-full rounded-lg object-contain"
+                        />
                       </div>
+                      <span className="block w-full truncate border-t border-white/10 bg-[#081530] px-2 py-1 text-[10px] font-semibold text-white">
+                        {item.shortLabel}
+                      </span>
                     </button>
                   );
                 })}
@@ -267,14 +257,14 @@ export function HomeHeroCinema() {
           </div>
         </div>
 
-        {/* HERO SLOGAN & PRIMARY CTAs — SECOND ON MOBILE (matching mockup!), LEFT COLUMN ON DESKTOP */}
-        <div className="order-2 lg:order-1 lg:col-span-5">
-          <p className="hero-line flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-orange sm:text-xs">
-            <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
+        {/* HERO SLOGAN & PRIMARY CTAs */}
+        <div className="order-2 min-w-0 lg:order-1 lg:col-span-5">
+          <p className="hero-line flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-orange sm:text-xs">
+            <span className="rec-dot h-2 w-2 shrink-0 rounded-full bg-orange" />
             <span>KOVART DIGITAL STUDIOS & SCHOOL · PORTO-NOVO</span>
           </p>
 
-          <h1 className="mt-4 font-serif text-[clamp(2.45rem,8vw,5.2rem)] leading-[0.94] tracking-[-0.035em] text-white">
+          <h1 className="mt-4 font-serif text-[clamp(2.35rem,7.8vw,5.1rem)] leading-[0.95] tracking-[-0.035em] text-white">
             <span className="hero-line block" style={{ animationDelay: "0.08s" }}>
               Quand l’avenir
             </span>
@@ -290,14 +280,13 @@ export function HomeHeroCinema() {
           </h1>
 
           <p
-            className="hero-line mt-4 max-w-md text-sm leading-relaxed text-cream/80 sm:text-base"
+            className="hero-line mt-4 max-w-md text-sm leading-relaxed text-cream/85 sm:text-base"
             style={{ animationDelay: "0.4s" }}
           >
             Production audiovisuelle, prises de vues drone, communication digitale et
             formations professionnelles certifiées aux métiers de l’image et du numérique.
           </p>
 
-          {/* Rounded Full-Width Mobile CTAs exactly like the mockup */}
           <div
             className="hero-line mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
             style={{ animationDelay: "0.52s" }}
@@ -317,14 +306,14 @@ export function HomeHeroCinema() {
           </div>
 
           <div
-            className="hero-line mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cream/60"
+            className="hero-line mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cream/65"
             style={{ animationDelay: "0.64s" }}
           >
             <Link href="/kds-studios" className="hover:text-orange">
               • KDS Studios 3D
             </Link>
             <a href={`tel:${site.phoneTel}`} className="hover:text-orange">
-              • Inscriptions & Devis : {site.phoneTel}
+              • Inscriptions & Devis : {site.phoneDisplay}
             </a>
           </div>
         </div>
@@ -345,26 +334,26 @@ export function HomePortfolioSpotlightSection() {
               <span className="rec-dot h-2 w-2 rounded-full bg-orange" />
               01 — Portfolio à la Lumière · Réalisations Clients
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
               Les projets réalisés par KDS Studios.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-cream/80 sm:text-base">
-              Chaque image est affichée en entier pour vous laisser apprécier le cadrage, la
-              lumière et la finition de nos livrables réels.
+              Découvrez nos réalisations concrètes pour les entreprises, institutions,
+              événements nationaux, restaurants et familles.
             </p>
           </Reveal>
 
           <Reveal delay={90}>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/realisations"
-                className="shine rounded-xl bg-orange px-6 py-3.5 text-sm font-semibold text-white shadow-lg"
+                className="shine rounded-xl bg-orange px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg"
               >
                 Explorer les 10 études de cas & Devis →
               </Link>
               <Link
                 href="/kds-studios"
-                className="rounded-xl border border-white/25 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white hover:border-orange"
+                className="rounded-xl border border-white/25 bg-white/5 px-5 py-3.5 text-center text-sm font-semibold text-white hover:border-orange"
               >
                 Expérience 3D KDS Studios
               </Link>
@@ -372,43 +361,43 @@ export function HomePortfolioSpotlightSection() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project, idx) => (
-            <Reveal key={project.id} delay={(idx % 3) * 80}>
-              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#091735] p-3.5 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange/70">
+            <Reveal key={project.id} delay={(idx % 3) * 70}>
+              <article className="group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#091735] p-3.5 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange/70">
                 <div>
-                  <div className="relative overflow-hidden rounded-xl">
-                    <UncroppedStageImage
+                  <div className="overflow-hidden rounded-xl bg-[#050c1d]">
+                    <img
                       src={project.gallery[0].src}
                       alt={project.title}
-                      className="aspect-[16/11] w-full"
-                      imgClassName="transition-transform duration-700 group-hover:scale-103"
+                      loading="lazy"
+                      className="block h-auto w-full rounded-xl transition-transform duration-700 group-hover:scale-103"
                     />
-                    <span className="absolute left-3 top-3 z-20 rounded-full bg-navy/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-orange backdrop-blur-sm">
-                      {project.sector}
-                    </span>
                   </div>
 
                   <div className="px-1.5 pt-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/60">
+                    <span className="inline-block rounded-full bg-orange/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-orange">
+                      {project.sector}
+                    </span>
+                    <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-cream/60">
                       {project.client} · {project.year}
                     </p>
-                    <h3 className="mt-1.5 font-serif text-xl leading-snug text-white group-hover:text-orange sm:text-2xl">
+                    <h3 className="mt-1.5 font-serif text-xl leading-snug text-white break-words group-hover:text-orange sm:text-2xl">
                       {project.title}
                     </h3>
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-cream/75 sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed text-cream/75 sm:text-sm">
                       {project.summary}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 px-1.5 pt-3.5">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-1.5 pt-3.5">
                   <span className="text-[11px] text-cream/60">
                     {project.gallery.length} photos dans le dossier
                   </span>
                   <Link
                     href="/realisations"
-                    className="rounded-lg bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-orange"
+                    className="rounded-lg bg-orange px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
                   >
                     Voir & Chiffrer →
                   </Link>
@@ -442,16 +431,16 @@ export function SpotlightPolesGrid() {
   };
 
   return (
-    <div className="mt-10 grid gap-6 lg:grid-cols-3">
+    <div className="mt-10 grid items-start gap-6 lg:grid-cols-3">
       {poles.map((pole, idx) => {
         const isHovered = hoveredIdx === idx;
         const bgImg = poleVisuals[pole.slug] ?? "/images/salle.jpg";
         return (
-          <Reveal key={pole.slug} delay={idx * 95}>
+          <Reveal key={pole.slug} delay={idx * 80}>
             <article
               onMouseMove={(e) => onMove(e, idx)}
               onMouseLeave={() => setHoveredIdx(null)}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white p-5 shadow-[0_16px_42px_rgba(14,33,71,0.06)] transition-all duration-500 hover:-translate-y-2 hover:border-orange/60 hover:shadow-[0_28px_65px_rgba(14,33,71,0.14)] sm:p-7"
+              className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white p-5 shadow-[0_16px_42px_rgba(14,33,71,0.06)] transition-all duration-500 hover:-translate-y-1.5 hover:border-orange/60 sm:p-7"
             >
               <div
                 aria-hidden="true"
@@ -462,22 +451,24 @@ export function SpotlightPolesGrid() {
                 }}
               />
 
-              <div className="relative z-10">
-                <UncroppedStageImage
-                  src={bgImg}
-                  alt={pole.name}
-                  className="mb-5 aspect-[16/10] w-full rounded-xl"
-                  imgClassName="transition-transform duration-700 group-hover:scale-103"
-                />
+              <div className="relative z-10 min-w-0">
+                <div className="mb-5 overflow-hidden rounded-xl bg-paper">
+                  <img
+                    src={bgImg}
+                    alt={pole.name}
+                    loading="lazy"
+                    className="block h-auto w-full rounded-xl transition-transform duration-700 group-hover:scale-103"
+                  />
+                </div>
 
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-serif text-3xl text-orange">{pole.num}</span>
                   <span className="rounded-full bg-cream px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy">
                     {pole.tag}
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-serif text-3xl text-navy">{pole.name}</h3>
+                <h3 className="mt-3 font-serif text-2xl text-navy sm:text-3xl">{pole.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/75">{pole.summary}</p>
 
                 <ul className="mt-5 space-y-2 border-t border-ink/10 pt-4 text-xs font-medium text-navy">
@@ -513,8 +504,7 @@ export function InteractiveFilieresExplorer() {
 
   return (
     <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-      {/* Interactive List */}
-      <ol className="space-y-2.5 lg:col-span-7">
+      <ol className="min-w-0 space-y-2.5 lg:col-span-7">
         {filieres.map((item, index) => {
           const active = index === selectedIdx;
           return (
@@ -529,7 +519,7 @@ export function InteractiveFilieresExplorer() {
                   : "border-ink/10 bg-white/70 hover:bg-white"
               }`}
             >
-              <div className="grid gap-2 sm:grid-cols-[auto_1fr] sm:gap-5">
+              <div className="grid min-w-0 gap-2 sm:grid-cols-[auto_1fr] sm:gap-5">
                 <span
                   className={`font-serif text-2xl transition-colors ${
                     active ? "text-orange" : "text-navy/60"
@@ -537,13 +527,13 @@ export function InteractiveFilieresExplorer() {
                 >
                   {item.num}
                 </span>
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-serif text-xl tracking-[-0.02em] text-navy sm:text-2xl md:text-3xl">
+                    <h3 className="font-serif text-xl tracking-[-0.02em] text-navy break-words sm:text-2xl md:text-3xl">
                       {item.title}
                     </h3>
                     <span
-                      className={`text-sm transition-transform ${
+                      className={`shrink-0 text-sm transition-transform ${
                         active ? "translate-x-1 text-orange" : "text-ink/30"
                       }`}
                     >
@@ -555,12 +545,11 @@ export function InteractiveFilieresExplorer() {
 
                   {active ? (
                     <div className="mt-4 space-y-3">
-                      {/* Inline uncropped preview on mobile so mobile users see it right away! */}
-                      <div className="lg:hidden">
-                        <UncroppedStageImage
+                      <div className="overflow-hidden rounded-xl bg-paper lg:hidden">
+                        <img
                           src={item.previewSrc}
                           alt={item.previewCaption}
-                          className="aspect-[16/10] w-full rounded-xl"
+                          className="mx-auto block h-auto max-h-[340px] w-full rounded-xl object-contain"
                         />
                       </div>
 
@@ -574,10 +563,10 @@ export function InteractiveFilieresExplorer() {
                           </span>
                         ))}
                       </div>
-                      <div className="flex flex-wrap gap-3 pt-1">
+                      <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
                         <Link
                           href={`/contact?pole=school&offre=${encodeURIComponent(item.title)}`}
-                          className="rounded-xl bg-orange px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+                          className="rounded-xl bg-orange px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-white"
                         >
                           Se préinscrire
                         </Link>
@@ -585,7 +574,7 @@ export function InteractiveFilieresExplorer() {
                           href={whatsappFor(item.title)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-xl border border-navy/25 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:border-orange hover:text-orange"
+                          className="rounded-xl border border-navy/25 px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:border-orange hover:text-orange"
                         >
                           Poser une question WhatsApp
                         </a>
@@ -599,17 +588,16 @@ export function InteractiveFilieresExplorer() {
         })}
       </ol>
 
-      {/* Sticky Live Full-Image Visual Preview on Desktop */}
-      <div className="hidden lg:sticky lg:top-28 lg:col-span-5 lg:block">
+      <div className="hidden min-w-0 lg:sticky lg:top-28 lg:col-span-5 lg:block">
         <div className="overflow-hidden rounded-2xl border border-ink/10 bg-navy p-3 text-cream shadow-[0_24px_60px_rgba(14,33,71,0.16)]">
-          <div className="relative overflow-hidden rounded-xl">
-            <UncroppedStageImage
+          <div className="relative overflow-hidden rounded-xl bg-[#050c1d]">
+            <img
               key={current.previewSrc}
               src={current.previewSrc}
               alt={current.previewCaption}
-              className="aspect-[4/3] w-full"
+              className="mx-auto block h-auto max-h-[420px] w-full rounded-xl object-contain"
             />
-            <span className="absolute left-3.5 top-3.5 z-20 rounded-full bg-orange px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-white">
+            <span className="absolute left-3.5 top-3.5 rounded-full bg-orange px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-white">
               Filière {current.num} / 07
             </span>
           </div>

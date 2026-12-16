@@ -48,33 +48,32 @@ function ProjectCaseCard({
     );
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_20px_55px_rgba(14,33,71,0.07)] transition-shadow duration-500 hover:shadow-[0_28px_75px_rgba(14,33,71,0.14)] sm:rounded-3xl">
-      <div className="grid lg:grid-cols-12">
-        {/* LEFT: MULTI-PHOTO INTERACTIVE PROJECT GALLERY (100% UNCROPPED) */}
-        <div className="flex flex-col justify-between bg-[#08132b] p-3 text-cream sm:p-4 lg:col-span-6">
+    <article className="min-w-0 overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_20px_55px_rgba(14,33,71,0.07)] transition-shadow duration-500 hover:shadow-[0_28px_75px_rgba(14,33,71,0.14)] sm:rounded-3xl">
+      <div className="grid min-w-0 lg:grid-cols-12">
+        {/* LEFT: MULTI-PHOTO INTERACTIVE PROJECT GALLERY (100% RESPONSIVE & UNCROPPED) */}
+        <div className="flex min-w-0 flex-col justify-between bg-[#08132b] p-3.5 text-cream sm:p-5 lg:col-span-6">
+          {/* Header badges above image so zero text covers the photo */}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-full bg-orange px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-white sm:text-[11px]">
+              Projet {project.num} · {project.gallery.length} photos
+            </span>
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream sm:text-[11px]">
+              {project.year}
+            </span>
+          </div>
+
           <div
-            className="group relative cursor-pointer overflow-hidden rounded-xl bg-[#050c1c] sm:rounded-2xl"
+            className="group relative flex cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[#050c1c] sm:rounded-2xl"
             onClick={() => onOpenLightbox(project, activePhoto)}
           >
-            <UncroppedStageImage
+            <img
               key={currentImg.src}
               src={currentImg.src}
               alt={`${project.title} — ${currentImg.caption}`}
-              className="aspect-[4/3] w-full sm:aspect-[16/11]"
-              imgClassName="p-1 transition-transform duration-700 group-hover:scale-103"
+              loading="lazy"
+              className="mx-auto block h-auto max-h-[340px] w-full rounded-xl object-contain transition-transform duration-700 group-hover:scale-103 sm:max-h-[430px]"
             />
 
-            {/* Top overlays */}
-            <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
-              <span className="rounded-full bg-orange px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-white shadow sm:text-[11px]">
-                Projet {project.num} · {project.gallery.length} photos
-              </span>
-              <span className="rounded-full bg-navy/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream backdrop-blur-sm sm:text-[11px]">
-                {project.year}
-              </span>
-            </div>
-
-            {/* Prev / Next Controls if multiple photos */}
             {project.gallery.length > 1 ? (
               <>
                 <button
@@ -86,7 +85,7 @@ function ProjectCaseCard({
                       (prev) => (prev - 1 + project.gallery.length) % project.gallery.length,
                     );
                   }}
-                  className="absolute left-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy/80 text-sm text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange"
+                  className="absolute left-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy/85 text-xs text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange sm:h-9 sm:w-9 sm:text-sm"
                 >
                   ←
                 </button>
@@ -97,31 +96,30 @@ function ProjectCaseCard({
                     e.stopPropagation();
                     setActivePhoto((prev) => (prev + 1) % project.gallery.length);
                   }}
-                  className="absolute right-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy/80 text-sm text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange"
+                  className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy/85 text-xs text-white backdrop-blur-sm transition-colors hover:border-orange hover:bg-orange sm:h-9 sm:w-9 sm:text-sm"
                 >
                   →
                 </button>
               </>
             ) : null}
-
-            {/* Bottom caption & fullscreen trigger */}
-            <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 bg-gradient-to-t from-[#050c1c] via-[#050c1c]/80 to-transparent p-3.5 pt-10 sm:p-4">
-              <p className="text-xs leading-snug text-cream/90">{currentImg.caption}</p>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenLightbox(project, activePhoto);
-                }}
-                className="shrink-0 rounded-lg border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm hover:border-orange hover:bg-orange"
-              >
-                Plein écran ⤢
-              </button>
-            </div>
           </div>
 
-          {/* Clickable Rounded Thumbnail Strip of Project Illustrations */}
-          <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-1">
+          {/* Caption & Fullscreen cleanly below photo (never covering image!) */}
+          <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <p className="min-w-0 flex-1 text-xs leading-snug text-cream/85 break-words">
+              {currentImg.caption}
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenLightbox(project, activePhoto)}
+              className="shrink-0 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:border-orange hover:bg-orange"
+            >
+              Plein écran ⤢
+            </button>
+          </div>
+
+          {/* Responsive Wrapping Thumbnail Grid (ZERO horizontal overflow!) */}
+          <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 sm:grid-cols-6">
             {project.gallery.map((img, idx) => {
               const isSelected = idx === activePhoto;
               return (
@@ -130,16 +128,17 @@ function ProjectCaseCard({
                   type="button"
                   onClick={() => setActivePhoto(idx)}
                   aria-label={`Voir illustration ${idx + 1}`}
-                  className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border transition-all ${
+                  className={`flex h-14 w-full items-center justify-center overflow-hidden rounded-xl border bg-[#050c1c] p-0.5 transition-all ${
                     isSelected
                       ? "border-2 border-orange ring-2 ring-orange/30 opacity-100"
-                      : "border-white/15 opacity-60 hover:opacity-100"
+                      : "border-white/15 opacity-65 hover:opacity-100"
                   }`}
                 >
-                  <UncroppedStageImage
+                  <img
                     src={img.src}
                     alt=""
-                    className="h-full w-full"
+                    loading="lazy"
+                    className="max-h-full max-w-full rounded-lg object-contain"
                   />
                 </button>
               );
@@ -148,7 +147,7 @@ function ProjectCaseCard({
         </div>
 
         {/* RIGHT: PERSUASIVE CASE STUDY & CONVERSION ENGINE */}
-        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+        <div className="flex min-w-0 flex-col justify-between p-5 sm:p-8 lg:col-span-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.15em]">
               <span className="text-orange">{project.sector}</span>

@@ -4,7 +4,7 @@ import { Logo } from "@/components/logo";
 
 export function Footer() {
   return (
-    <footer className="bg-ink pb-24 text-cream xl:pb-0">
+    <footer className="bg-ink pb-28 text-cream xl:pb-0">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 md:px-8 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
           <Logo className="h-12 w-auto sm:h-14" />

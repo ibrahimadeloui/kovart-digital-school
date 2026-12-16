@@ -252,15 +252,16 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {recentActivities.map((act, idx) => (
               <Reveal key={`${act.year}-${act.num}`} delay={idx * 70}>
-                <article className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white p-3.5 shadow-sm transition-transform duration-500 hover:-translate-y-1.5">
+                <article className="flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-white p-3.5 shadow-sm transition-transform duration-500 hover:-translate-y-1.5">
                   <div>
                     <UncroppedStageImage
                       src={act.image}
                       alt={act.title}
-                      className="aspect-[16/10] w-full rounded-xl"
+                      className="w-full rounded-xl"
+                      imgClassName="rounded-xl"
                     />
                     <div className="px-1.5 pt-3.5">
                       <span className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
