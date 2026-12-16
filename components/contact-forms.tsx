@@ -365,8 +365,8 @@ export function ContactForms({ defaultTab = "devis" }: { defaultTab?: FormTab })
                 <option value="Programme Bourses Women Empowerment">
                   Programme Bourses Women Empowerment (Femmes)
                 </option>
-                <option value="Programme Vacances Imole Kids (10-13 ans)">
-                  Programme Vacances Imole Kids (10–13 ans)
+                <option value="Programme Vacances Imolè Kids (10-17 ans)">
+                  Programme Vacances Imolè Kids (10 à 17 ans)
                 </option>
               </select>
             </label>

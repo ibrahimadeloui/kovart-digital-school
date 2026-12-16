@@ -51,7 +51,7 @@ export const navLinks = [
   { href: "/kds-studios", label: "KDS Studios" },
   { href: "/kds-school", label: "KDS School" },
   { href: "/kds-medias", label: "KDS Medias" },
-  { href: "/a-propos", label: "À propos & PDG" },
+  { href: "/a-propos", label: "À propos" },
   { href: "/actualites", label: "Activités" },
   { href: "/contact", label: "Devis / Contact" },
 ] as const;
@@ -85,7 +85,7 @@ export const poles = [
     highlights: [
       "7 filières orientées pratique en salle et sur le terrain",
       "Programme Women Empowerment : 10 bourses annuelles pour les femmes",
-      "Programme vacances Imole Kids pour les 10–13 ans",
+      "Programme vacances Imolè Kids pour les 10 à 17 ans",
       "Soutenances, stages pratiques et Gala Les Étoiles de KDS",
     ],
   },
@@ -290,8 +290,8 @@ export const schoolFormats = [
     detail: "10 bourses gratuites offertes chaque année aux jeunes femmes en photographie, vidéographie et graphisme design.",
   },
   {
-    title: "Programme Vacances Imole Kids",
-    detail: "Éveil créatif, numérique, sorties pédagogiques et touristiques dédiés aux enfants et adolescents (10–13 ans).",
+    title: "Programme Vacances Imolè Kids",
+    detail: "Éveil créatif, numérique, sorties pédagogiques et touristiques dédiés aux enfants et adolescents (10 à 17 ans).",
   },
 ] as const;
 
@@ -1023,8 +1023,8 @@ export const kdsActivities: KdsActivity[] = [
     year: 2025,
     num: "04",
     date: "07 Juillet au 09 Août 2025",
-    title: "Lancement Première Phase IMOLE",
-    audience: "Enfants de 10 à 13 ans",
+    title: "Lancement Première Phase IMOLÈ",
+    audience: "Enfants et jeunes de 10 à 17 ans",
     lead: "Koudousse Moustapha",
     tag: "Imole Kids",
     image: "/images/studios/wt-festival-jeunes-danseurs.jpg",

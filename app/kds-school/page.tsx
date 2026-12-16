@@ -186,11 +186,11 @@ export default function KdsSchoolPage() {
                   Jeunesse & Vacances Créatives
                 </p>
                 <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">
-                  Imole Kids & Formats sur mesure
+                  Imolè Kids & Formats sur mesure
                 </h2>
                 <p className="mt-4 leading-relaxed text-cream/85">
-                  Chaque été, le programme <strong>Imole Kids</strong> initie les enfants et
-                  adolescents (10 à 13 ans) aux outils créatifs et numériques, enrichi par des
+                  Chaque été, le programme <strong>Imolè Kids</strong> initie les enfants et
+                  adolescents (10 à 17 ans) aux outils créatifs et numériques, enrichi par des
                   sorties pédagogiques et touristiques encadrées.
                 </p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">

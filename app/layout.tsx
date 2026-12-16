@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Fraunces, Outfit } from "next/font/google";
 import { Footer, MobileBar } from "@/components/footer";
 import { Header } from "@/components/header";
+import { WomenScholarshipPopup } from "@/components/women-scholarship-popup";
 import { ceoBio, site } from "@/lib/content";
 import "./globals.css";
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         {children}
         <Footer />
         <MobileBar />
+        <WomenScholarshipPopup />
       </body>
     </html>
   );
