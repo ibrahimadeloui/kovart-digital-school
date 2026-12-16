@@ -5,9 +5,9 @@ export function Logo({
   priority?: boolean;
 }) {
   return (
-    <span className="inline-flex items-center overflow-hidden rounded-2xl bg-white px-3 py-1.5 shadow-md ring-1 ring-black/5">
+    <span className="inline-flex items-center overflow-hidden rounded-xl bg-white px-2.5 py-1.5 shadow-md ring-1 ring-black/5">
       <img
-        src="/images/logo-kds-new.png"
+        src="/images/logo-kds-v3.png"
         alt="KDS — Kovart Digital School"
         className={className}
       />
