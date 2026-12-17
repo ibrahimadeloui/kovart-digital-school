@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -42,7 +42,7 @@ export function Header() {
           onClick={() => setOpen(false)}
           className="shrink-0"
         >
-          <Logo priority className="h-8 w-auto sm:h-10" />
+          <Logo priority className="h-9 w-auto sm:h-11" />
         </Link>
 
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Navigation principale">
@@ -103,7 +103,7 @@ export function Header() {
               aria-hidden="true"
             />
             {open ? (
-              <span className="text-lg leading-none">✕</span>
+              <span className="text-lg leading-none">âœ•</span>
             ) : (
               <span className="flex flex-col gap-1.5" aria-hidden="true">
                 <span className="block h-0.5 w-5 rounded-full bg-cream" />
@@ -138,7 +138,7 @@ export function Header() {
                     onClick={() => setOpen(false)}
                   >
                     <span>{link.label}</span>
-                    <span className="text-base font-sans text-ink/40">→</span>
+                    <span className="text-base font-sans text-ink/40">â†’</span>
                   </Link>
                 </li>
               );
@@ -159,7 +159,7 @@ export function Header() {
               className="rounded-xl bg-orange px-5 py-4 text-center text-sm font-semibold text-white"
               onClick={() => setOpen(false)}
             >
-              Écrire sur WhatsApp
+              Ã‰crire sur WhatsApp
             </a>
           </div>
         </nav>

@@ -1,13 +1,13 @@
 export function Logo({
-  className = "h-9 w-auto sm:h-11",
+  className = "h-10 w-auto sm:h-12",
 }: {
   className?: string;
   priority?: boolean;
 }) {
   return (
-    <span className="inline-flex items-center overflow-hidden rounded-xl bg-white px-2.5 py-1.5 shadow-md ring-1 ring-black/5">
+    <span className="inline-flex items-center">
       <img
-        src="/images/logo-kds-v3.png"
+        src="/images/logo-kds-transparent.png"
         alt="KDS — Kovart Digital School"
         className={className}
       />
