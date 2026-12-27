@@ -330,6 +330,12 @@ export function HomePage() {
               >
                 {site.phoneDisplay}
               </a>
+              <a
+                href={site.mailto}
+                className="mt-2 inline-block break-all text-base font-medium text-cream/90 underline decoration-orange/70 underline-offset-4 transition-colors hover:text-orange sm:text-lg"
+              >
+                {site.email}
+              </a>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/realisations#devis-express"
@@ -344,6 +350,12 @@ export function HomePage() {
                   className="rounded-xl border border-white/30 px-6 py-3.5 text-center text-sm font-semibold text-white hover:border-orange"
                 >
                   WhatsApp direct
+                </a>
+                <a
+                  href={site.mailto}
+                  className="rounded-xl border border-white/25 px-6 py-3.5 text-center text-sm font-semibold text-white hover:border-orange"
+                >
+                  Envoyer un e-mail
                 </a>
                 <a
                   href={site.maps}

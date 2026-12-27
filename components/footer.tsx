@@ -58,6 +58,12 @@ export function Footer() {
           <a href={`tel:${site.phoneTel}`} className="mt-4 block font-serif text-3xl text-white hover:text-orange">
             {site.phoneDisplay}
           </a>
+          <a
+            href={site.mailto}
+            className="mt-2 block break-all text-sm font-medium text-cream/85 transition-colors hover:text-orange"
+          >
+            {site.email}
+          </a>
           <p className="mt-4 text-sm leading-relaxed text-cream/75">
             {site.address.map((line) => (
               <span key={line} className="block">
@@ -73,6 +79,12 @@ export function Footer() {
               className="bg-orange px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white"
             >
               WhatsApp
+            </a>
+            <a
+              href={site.mailto}
+              className="border border-white/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-cream hover:border-orange hover:text-orange"
+            >
+              E-mail
             </a>
             <Link
               href="/contact"

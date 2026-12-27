@@ -53,6 +53,7 @@ const jsonLd = {
   },
   description,
   telephone: site.phoneTel,
+  email: site.email,
   address: {
     "@type": "PostalAddress",
     streetAddress:

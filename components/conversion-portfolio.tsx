@@ -592,6 +592,12 @@ export function ConversionPortfolio({ showHero = true }: { showHero?: boolean })
                 </a>
               </p>
               <p>
+                <strong className="text-white">E-mail :</strong>{" "}
+                <a href={site.mailto} className="break-all text-orange underline">
+                  {site.email}
+                </a>
+              </p>
+              <p>
                 <strong className="text-white">Studio & Siège :</strong>{" "}
                 {site.address.join(" — ")}
               </p>
@@ -608,14 +614,22 @@ export function ConversionPortfolio({ showHero = true }: { showHero?: boolean })
                   Si la fenêtre WhatsApp ne s’est pas ouverte automatiquement, cliquez sur le
                   bouton ci-dessous :
                 </p>
-                <a
-                  href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(sentBrief)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-block bg-orange px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white"
-                >
-                  Envoyer sur WhatsApp ({site.phoneDisplay})
-                </a>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  <a
+                    href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(sentBrief)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block bg-orange px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+                  >
+                    Envoyer sur WhatsApp ({site.phoneDisplay})
+                  </a>
+                  <a
+                    href={`mailto:${site.email}?subject=${encodeURIComponent("Devis Express KDS")}&body=${encodeURIComponent(sentBrief)}`}
+                    className="inline-block border border-navy/30 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:border-orange hover:text-orange"
+                  >
+                    Envoyer par e-mail
+                  </a>
+                </div>
               </div>
             ) : null}
 

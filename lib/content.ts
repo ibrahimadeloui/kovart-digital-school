@@ -7,6 +7,8 @@ export const site = {
   slogan: "Quand l’avenir vous ouvre ses portes.",
   phoneDisplay: "01 50 43 72 15",
   phoneTel: "+2290150437215",
+  email: "contact.kovartdigital@gmail.com",
+  mailto: "mailto:contact.kovartdigital@gmail.com",
   whatsappNumber: "2290150437215",
   whatsapp:
     "https://wa.me/2290150437215?text=" +

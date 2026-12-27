@@ -39,13 +39,19 @@ export default function ContactPage() {
           <aside className="space-y-6 lg:col-span-4">
             <div className="border border-ink/10 bg-navy p-7 text-cream">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
-                Ligne directe & WhatsApp
+                Ligne directe, E-mail & WhatsApp
               </p>
               <a
                 href={`tel:${site.phoneTel}`}
                 className="mt-3 block font-serif text-4xl text-white hover:text-orange"
               >
                 {site.phoneDisplay}
+              </a>
+              <a
+                href={site.mailto}
+                className="mt-2 block break-all text-sm font-medium text-cream/90 underline decoration-orange/70 underline-offset-4 hover:text-orange"
+              >
+                {site.email}
               </a>
               <p className="mt-3 text-sm text-cream/75">
                 Joignable par appel direct ou messagerie WhatsApp pour toute demande urgente.
@@ -64,6 +70,12 @@ export default function ContactPage() {
                   className="border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-cream"
                 >
                   Appeler
+                </a>
+                <a
+                  href={site.mailto}
+                  className="border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-cream hover:border-orange hover:text-orange"
+                >
+                  E-mail
                 </a>
               </div>
             </div>

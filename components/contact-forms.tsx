@@ -165,6 +165,12 @@ export function ContactForms({ defaultTab = "devis" }: { defaultTab?: FormTab })
             >
               Ouvrir dans WhatsApp
             </a>
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent("Demande KDS (" + tab + ")")}&body=${encodeURIComponent(submittedMsg)}`}
+              className="border border-navy/30 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-navy hover:border-orange hover:text-orange"
+            >
+              Envoyer aussi par e-mail
+            </a>
             <button
               type="button"
               onClick={() => setSubmittedMsg(null)}
