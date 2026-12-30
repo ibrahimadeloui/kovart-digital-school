@@ -1,5 +1,14 @@
 export const SITE_URL = "https://www.kovartdigital.com";
 
+export const DEFAULT_OG_IMAGES = [
+  {
+    url: `${SITE_URL}/opengraph-image.png`,
+    width: 1200,
+    height: 630,
+    alt: "Kovart Digital School & Studios (KDS) — Porto-Novo, Bénin",
+  },
+];
+
 /**
  * Jeton de vérification Google Search Console (attribut `content` de
  * `<meta name="google-site-verification" content="..." />`).

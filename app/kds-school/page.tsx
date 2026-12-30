@@ -3,22 +3,32 @@ import Link from "next/link";
 import { filieres, schoolFormats, site, whatsappFor } from "@/lib/content";
 import { Gallery } from "@/components/gallery";
 import { Reveal } from "@/components/reveal";
-import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
+import { DEFAULT_OG_IMAGES, PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "KDS School — Formations Audiovisuel & Numérique à Porto-Novo",
+  title: "KDS School — 7 Formations Certifiées",
   description:
-    "Découvrez les 7 filières certifiées de Kovart Digital School à Porto-Novo : photographie, vidéographie, design graphique, développement web, community management, création de contenu et pilotage de drone, ainsi que le programme de bourses Women Empowerment et Imolè Kids (10–17 ans).",
+    "7 formations pratiques à Porto-Novo : photo, vidéo, drone, graphisme, web, community management, bourses Women Empowerment et Imolè Kids (10–17 ans).",
   keywords: [...PAGE_KEYWORDS.school],
   alternates: {
     canonical: "/kds-school",
   },
   openGraph: {
-    title: "KDS School — 7 Formations Certifiées Audiovisuel & Numérique",
+    title: "KDS School — 7 Formations Certifiées | Kovart Digital (KDS)",
     description:
-      "Formations pratiques à Porto-Novo : photo, vidéo, drone, design graphique, dev web, community management, bourses Women Empowerment et Imolè Kids.",
+      "7 formations pratiques à Porto-Novo : photo, vidéo, drone, graphisme, web, community management, bourses Women Empowerment et Imolè Kids (10–17 ans).",
     url: `${SITE_URL}/kds-school`,
     type: "website",
+    locale: "fr_FR",
+    siteName: "Kovart Digital School",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KDS School — 7 Formations Certifiées | Kovart Digital (KDS)",
+    description:
+      "7 formations pratiques à Porto-Novo : photo, vidéo, drone, graphisme, web, community management, bourses Women Empowerment et Imolè Kids (10–17 ans).",
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
 

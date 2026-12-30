@@ -5,7 +5,7 @@ import { Footer, MobileBar } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WomenScholarshipPopup } from "@/components/women-scholarship-popup";
 import { ceoBio, filieres, site } from "@/lib/content";
-import { GOOGLE_SITE_VERIFICATION, SEO_KEYWORDS, SITE_URL } from "@/lib/seo";
+import { DEFAULT_OG_IMAGES, GOOGLE_SITE_VERIFICATION, SEO_KEYWORDS, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,10 +23,10 @@ const outfit = Outfit({
 });
 
 const defaultTitle =
-  "Kovart Digital School & Studios (KDS) — Audiovisuel, Drone & Formations à Porto-Novo, Bénin";
+  "Kovart Digital (KDS) — Audiovisuel, Drone & École à Porto-Novo";
 
 const description =
-  "Kovart Digital Studios & Kovart Digital School (KDS) à Porto-Novo : production audiovisuelle (photo, vidéo, drone stabilisé & FPV, design), communication digitale (KDS Medias) et formations professionnelles certifiées aux métiers créatifs au Bénin.";
+  "Kovart Digital (KDS) à Porto-Novo : production audiovisuelle & drone DJI/FPV, agence digitale et 7 formations certifiées aux métiers créatifs au Bénin.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -59,18 +59,18 @@ export const metadata: Metadata = {
     : undefined,
   openGraph: {
     title: defaultTitle,
-    description:
-      site.slogan +
-      " Production audiovisuelle, communication digitale et formations certifiées à Porto-Novo, Bénin.",
+    description,
     url: SITE_URL,
     locale: "fr_FR",
     type: "website",
     siteName: site.name,
+    images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description,
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
 

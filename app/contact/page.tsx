@@ -2,22 +2,32 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { site } from "@/lib/content";
 import { ContactForms } from "@/components/contact-forms";
-import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
+import { DEFAULT_OG_IMAGES, PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contact, Devis & Préinscription à Porto-Novo",
+  title: "Contact, Devis & Préinscription",
   description:
-    "Contactez Kovart Digital Studios & Kovart Digital School à Porto-Novo (Quartier Houinvié) : demande de devis audiovisuel, préinscription aux formations et propositions de partenariat.",
+    "Contactez Kovart Digital (KDS) à Porto-Novo (Houinvié) : demande de devis audiovisuel, préinscription KDS School ou partenariat. Réponse sous 24h.",
   keywords: [...PAGE_KEYWORDS.contact],
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact, Demande de Devis & Préinscription — KDS Porto-Novo",
+    title: "Contact, Devis & Préinscription | Kovart Digital (KDS)",
     description:
-      "Écrivez à contact.kovartdigital@gmail.com ou sur WhatsApp (+229 01 50 43 72 15) pour un devis audiovisuel ou une préinscription à KDS School.",
+      "Contactez Kovart Digital (KDS) à Porto-Novo (Houinvié) : demande de devis audiovisuel, préinscription KDS School ou partenariat. Réponse sous 24h.",
     url: `${SITE_URL}/contact`,
     type: "website",
+    locale: "fr_FR",
+    siteName: "Kovart Digital School",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact, Devis & Préinscription | Kovart Digital (KDS)",
+    description:
+      "Contactez Kovart Digital (KDS) à Porto-Novo (Houinvié) : demande de devis audiovisuel, préinscription KDS School ou partenariat. Réponse sous 24h.",
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
 

@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActivitiesTimeline } from "@/components/activities-timeline";
-import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
+import { DEFAULT_OG_IMAGES, PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Activités & Temps Forts 2024–2025",
   description:
-    "Découvrez toutes les activités réalisées à Kovart Digital School (KDS) en 2024 et 2025 : rentrées, soutenances, masterclass, Imole Kids (10–17 ans), bourses Women Empowerment, sensibilisation Octobre Rose et Gala Les Étoiles de KDS.",
+    "Les 20 temps forts de Kovart Digital School (2024–2025) : soutenances, masterclass, Imolè Kids, bourses Women Empowerment, Octobre Rose et Gala KDS.",
   keywords: [...PAGE_KEYWORDS.actualites],
   alternates: {
     canonical: "/actualites",
   },
   openGraph: {
-    title: "Activités & Temps Forts 2024–2025 — Kovart Digital School",
+    title: "Activités & Temps Forts 2024–2025 | Kovart Digital (KDS)",
     description:
-      "20 activités illustrées : soutenances, masterclass, bourses Women Empowerment, Imolè Kids, Octobre Rose et Gala Les Étoiles de KDS.",
+      "Les 20 temps forts de Kovart Digital School (2024–2025) : soutenances, masterclass, Imolè Kids, bourses Women Empowerment, Octobre Rose et Gala KDS.",
     url: `${SITE_URL}/actualites`,
     type: "website",
+    locale: "fr_FR",
+    siteName: "Kovart Digital School",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Activités & Temps Forts 2024–2025 | Kovart Digital (KDS)",
+    description:
+      "Les 20 temps forts de Kovart Digital School (2024–2025) : soutenances, masterclass, Imolè Kids, bourses Women Empowerment, Octobre Rose et Gala KDS.",
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
 
