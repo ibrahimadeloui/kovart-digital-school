@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.kovartdigital.com";
  * `<meta name="google-site-verification" content="..." />`).
  * À renseigner dès récupération depuis la console Search Console.
  */
-export const GOOGLE_SITE_VERIFICATION = "";
+export const GOOGLE_SITE_VERIFICATION = "sOKW5e-z4GJ3pDP4YSDFjxiQ2RX7ktqDtfjeDyxSphA";
 
 export const SEO_KEYWORDS: string[] = [
   // Marque & Fondateur (10)
