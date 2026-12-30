@@ -1,4 +1,4 @@
-export const SITE_URL = "https://kovart-digital-school.vercel.app";
+export const SITE_URL = "https://www.kovartdigital.com";
 
 /**
  * Jeton de vérification Google Search Console (attribut `content` de
@@ -8,7 +8,8 @@ export const SITE_URL = "https://kovart-digital-school.vercel.app";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 export const SEO_KEYWORDS: string[] = [
-  // Marque & Fondateur (9)
+  // Marque & Fondateur (10)
+  "kovartdigital.com",
   "Kovart Digital School",
   "Kovart Digital Studios",
   "KDS Porto-Novo",
