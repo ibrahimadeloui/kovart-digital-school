@@ -3,11 +3,23 @@ import Link from "next/link";
 import { ceoBio, poles, site } from "@/lib/content";
 import { UncroppedStageImage } from "@/components/full-image";
 import { Reveal } from "@/components/reveal";
+import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "À propos de Kovart Digital (KDS) & de son Fondateur | Porto-Novo, Bénin",
+  title: "À propos de Kovart Digital & de Koudousse Moustapha",
   description:
     "Fondée en 2021 à Porto-Novo par Koudousse Moustapha, KOVART DIGITAL (KDS) réunit un studio de production audiovisuelle & drone (KDS Studios), un centre de formation certifié (KDS School) et une agence digitale (KDS Medias).",
+  keywords: [...PAGE_KEYWORDS.aPropos],
+  alternates: {
+    canonical: "/a-propos",
+  },
+  openGraph: {
+    title: "À propos de Kovart Digital (KDS) & de son fondateur Koudousse Moustapha",
+    description:
+      "Histoire, mission, vision, valeurs de KDS à Porto-Novo et biographie complète de Koudousse Moustapha, lauréat UE 2022 et Prix François Sergy 2023.",
+    url: `${SITE_URL}/a-propos`,
+    type: "profile",
+  },
 };
 
 const kdsValues = [

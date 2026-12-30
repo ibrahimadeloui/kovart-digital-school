@@ -3,16 +3,55 @@ import Link from "next/link";
 import { filieres, schoolFormats, site, whatsappFor } from "@/lib/content";
 import { Gallery } from "@/components/gallery";
 import { Reveal } from "@/components/reveal";
+import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "KDS School — Formations Professionnelles Audiovisuel & Numérique | Porto-Novo",
+  title: "KDS School — Formations Audiovisuel & Numérique à Porto-Novo",
   description:
-    "Découvrez les 7 filières certifiées de Kovart Digital School à Porto-Novo : photographie, vidéographie, design graphique, développement web, community management, création de contenu et pilotage de drone, ainsi que le programme de bourses Women Empowerment.",
+    "Découvrez les 7 filières certifiées de Kovart Digital School à Porto-Novo : photographie, vidéographie, design graphique, développement web, community management, création de contenu et pilotage de drone, ainsi que le programme de bourses Women Empowerment et Imolè Kids (10–17 ans).",
+  keywords: [...PAGE_KEYWORDS.school],
+  alternates: {
+    canonical: "/kds-school",
+  },
+  openGraph: {
+    title: "KDS School — 7 Formations Certifiées Audiovisuel & Numérique",
+    description:
+      "Formations pratiques à Porto-Novo : photo, vidéo, drone, design graphique, dev web, community management, bourses Women Empowerment et Imolè Kids.",
+    url: `${SITE_URL}/kds-school`,
+    type: "website",
+  },
+};
+
+const coursesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Filières certifiées de Kovart Digital School (KDS)",
+  url: `${SITE_URL}/kds-school`,
+  itemListElement: filieres.map((f, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Course",
+      name: f.title,
+      description: f.text,
+      provider: {
+        "@type": "EducationalOrganization",
+        name: site.name,
+        sameAs: SITE_URL,
+      },
+      coursePrerequisites: "Aucune expérience préalable requise",
+      inLanguage: "fr",
+    },
+  })),
 };
 
 export default function KdsSchoolPage() {
   return (
     <main id="contenu">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesJsonLd) }}
+      />
       {/* HERO KDS SCHOOL */}
       <section className="bg-navy pt-28 pb-16 text-cream lg:pt-36 lg:pb-24">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 md:px-8 lg:grid-cols-12">

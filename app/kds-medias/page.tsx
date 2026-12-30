@@ -2,11 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { mediasCapabilities, mediasOffers, whatsappQuoteFor } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
+import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "KDS Medias — Communication Digitale & Vitrine des Talents Audiovisuels",
+  title: "KDS Medias — Agence de Communication Digitale à Porto-Novo",
   description:
     "KDS Medias accompagne les entreprises, institutions et marques à Porto-Novo et au Bénin : stratégie digitale, gestion réseaux sociaux, reportages, interviews, couverture médiatique et campagnes.",
+  keywords: [...PAGE_KEYWORDS.medias],
+  alternates: {
+    canonical: "/kds-medias",
+  },
+  openGraph: {
+    title: "KDS Medias — Communication Digitale & Médias au Bénin",
+    description:
+      "Stratégie digitale, gestion des réseaux sociaux, création de contenu, interviews, reportages et couverture médiatique à Porto-Novo et au Bénin.",
+    url: `${SITE_URL}/kds-medias`,
+    type: "website",
+  },
 };
 
 export default function KdsMediasPage() {

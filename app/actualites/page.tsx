@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActivitiesTimeline } from "@/components/activities-timeline";
+import { PAGE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Activités & Temps Forts 2024–2025 | Kovart Digital School & Studios",
+  title: "Activités & Temps Forts 2024–2025",
   description:
-    "Découvrez toutes les activités réalisées à Kovart Digital School (KDS) en 2024 et 2025 : rentrées, soutenances, masterclass, Imole Kids, bourses Women Empowerment, sensibilisation Octobre Rose et Gala Les Étoiles de KDS.",
+    "Découvrez toutes les activités réalisées à Kovart Digital School (KDS) en 2024 et 2025 : rentrées, soutenances, masterclass, Imole Kids (10–17 ans), bourses Women Empowerment, sensibilisation Octobre Rose et Gala Les Étoiles de KDS.",
+  keywords: [...PAGE_KEYWORDS.actualites],
+  alternates: {
+    canonical: "/actualites",
+  },
+  openGraph: {
+    title: "Activités & Temps Forts 2024–2025 — Kovart Digital School",
+    description:
+      "20 activités illustrées : soutenances, masterclass, bourses Women Empowerment, Imolè Kids, Octobre Rose et Gala Les Étoiles de KDS.",
+    url: `${SITE_URL}/actualites`,
+    type: "website",
+  },
 };
 
 export default function ActualitesPage() {
