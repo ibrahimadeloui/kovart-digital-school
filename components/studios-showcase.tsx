@@ -182,12 +182,12 @@ export function StudiosShowcase() {
   };
 
   const firstStrip = useMemo(() => {
-    const slice = studiosWorks.slice(0, 18);
+    const slice = studiosWorks.slice(0, 25);
     return [...slice, ...slice];
   }, []);
 
   const secondStrip = useMemo(() => {
-    const slice = studiosWorks.slice(18, 36);
+    const slice = studiosWorks.slice(25);
     return [...slice, ...slice];
   }, []);
 
@@ -630,7 +630,7 @@ export function StudiosShowcase() {
                 Le portfolio KDS Studios.
               </h2>
               <p className="mt-3 max-w-2xl text-cream/75">
-                Sélection authentique de 36 productions réalisées par Kovart Digital Studios :
+                Sélection authentique de {studiosWorks.length} productions réalisées par Kovart Digital Studios :
                 prises de vues aériennes par drone DJI, portraits haute couture en studio,
                 Festival des Masques de Porto-Novo, mariages & cérémonies de dot, photographie
                 culinaire, BeninBee et conférences. Survolez une œuvre pour activer le relief

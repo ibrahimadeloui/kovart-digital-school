@@ -368,7 +368,7 @@ export function ConversionPortfolio({ showHero = true }: { showHero?: boolean })
                   style={{ animationDelay: "0.18s" }}
                 >
                   Ne choisissez pas votre partenaire audiovisuel au hasard. Découvrez{" "}
-                  <strong>10 projets réels</strong> livrés par{" "}
+                  <strong>{portfolioProjects.length} projets réels</strong> livrés par{" "}
                   <strong>Kovart Digital Studios</strong> pour des institutions, événements
                   nationaux, entreprises, restaurants et familles — puis configurez votre
                   propre devis en moins de 60 secondes.
@@ -446,7 +446,7 @@ export function ConversionPortfolio({ showHero = true }: { showHero?: boolean })
                 Portfolio & Références Clients
               </p>
               <h2 className="mt-2 font-serif text-4xl leading-tight tracking-[-0.03em] text-navy md:text-6xl">
-                10 projets réalisés par nos équipes.
+                {portfolioProjects.length} projets réalisés par nos équipes.
               </h2>
               <p className="mt-3 max-w-2xl text-ink/75">
                 Filtrez par secteur d’activité, parcourez les galeries photos de chaque mission

@@ -402,6 +402,161 @@ export const studioCategories: StudioWorkCategory[] = [
 ];
 
 export const studiosWorks: StudioWork[] = [
+  // NOUVELLES PRODUCTIONS PHARES (MISES EN AVANT DANS LE HERO, LE COVERFLOW 3D & LA GRILLE)
+  {
+    id: "new-couple-01",
+    src: "/images/studios/kds-studio-couple-rose-closeup.jpg",
+    title: "Complicité & Éclat — Shooting Studio Couple Pop Rose",
+    category: "Studio, Mode & Corporate",
+    project: "Collection Studio Couple KDS · Porto-Novo",
+    year: "2026",
+    orientation: "landscape",
+    description:
+      "Gros plan lumineux et chaleureux capturé au studio KDS sur fond rose pop avec éclairage multi-sources et retouche peau naturelle.",
+  },
+  {
+    id: "new-mode-01",
+    src: "/images/studios/kds-mode-plage-heure-bleue.jpg",
+    title: "Éditorial Mode Plage & Heure Bleue au Flash Déporté",
+    category: "Studio, Mode & Corporate",
+    project: "Direction Artistique Beachwear · Côte Béninoise",
+    year: "2026",
+    orientation: "landscape",
+    description:
+      "Séance mode éditoriale sur la plage à l’heure bleue, combinant bokeh urbain lointain et flash déporté haute précision.",
+  },
+  {
+    id: "new-beaute-01",
+    src: "/images/studios/kds-beaute-glamour-profil.jpg",
+    title: "Portrait Beauté & Glamour Haute Définition — Studio KDS",
+    category: "Studio, Mode & Corporate",
+    project: "Campagne Beauté & Make-up · Studio KDS",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Portrait studio de profil mettant en valeur le maquillage éditorial, le grain de peau naturel et les reflets bijoux.",
+  },
+  {
+    id: "new-mode-02",
+    src: "/images/studios/kds-mode-rochers-nuit-allonge.jpg",
+    title: "Mise en Scène Mode sur Rochers — Éclairage Studio de Nuit",
+    category: "Studio, Mode & Corporate",
+    project: "Direction Artistique Beachwear · Côte Béninoise",
+    year: "2026",
+    orientation: "landscape",
+    description:
+      "Contraste dramatique entre roche sombre et modelé lumineux créé en plein air nocturne grâce aux techniques strobist KDS.",
+  },
+  {
+    id: "new-couple-02",
+    src: "/images/studios/kds-studio-couple-rose-enlacement.jpg",
+    title: "Duo Tout en Blanc — Séance Couple & Fiançailles au Studio",
+    category: "Mariage & Cérémonies",
+    project: "Collection Studio Couple KDS · Porto-Novo",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Direction de pose dynamique et complice pour une séance couple tout en blanc pleine de fraîcheur et d’élégance.",
+  },
+  {
+    id: "new-beaute-02",
+    src: "/images/studios/kds-beaute-glamour-sourire.jpg",
+    title: "Campagne Beauté & Maquillage Éditorial — Sourire Signature",
+    category: "Studio, Mode & Corporate",
+    project: "Campagne Beauté & Make-up · Studio KDS",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Portrait beauté expressif pensé pour les marques cosmétiques, instituts, make-up artists et books mannequins.",
+  },
+  {
+    id: "new-mode-03",
+    src: "/images/studios/kds-mode-vagues-crepuscule.jpg",
+    title: "Silhouette Mode face à l’Océan au Crépuscule",
+    category: "Studio, Mode & Corporate",
+    project: "Direction Artistique Beachwear · Côte Béninoise",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Cadrage vertical magazine au bord de l’écume, sublimant les tons chauds de la tenue face au bleu crépusculaire de l’océan.",
+  },
+  {
+    id: "new-portrait-01",
+    src: "/images/studios/kds-studio-portrait-nb-homme.jpg",
+    title: "Portrait Sculptural Monochrome Noir & Blanc — Studio KDS",
+    category: "Studio, Mode & Corporate",
+    project: "Collection Studio Portraits · Porto-Novo",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Travail fin des volumes et des contrastes en noir et blanc intemporel pour book mannequin, fitness et édition.",
+  },
+  {
+    id: "new-mode-04",
+    src: "/images/studios/kds-mode-rochers-lumiere-nocturne.jpg",
+    title: "Direction Artistique Nocturne sur Rochers Côtiers",
+    category: "Studio, Mode & Corporate",
+    project: "Direction Artistique Beachwear · Côte Béninoise",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Éclairage directionnel maîtrisé sculptant la silhouette et les textures de la pierre sous un ciel noir profond.",
+  },
+  {
+    id: "new-couple-03",
+    src: "/images/studios/kds-studio-couple-rose-tendresse.jpg",
+    title: "Instant de Tendresse — Shooting Studio Couple KDS",
+    category: "Mariage & Cérémonies",
+    project: "Collection Studio Couple KDS · Porto-Novo",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Capture d’une émotion sincère sur fond studio coloré, idéale pour save-the-date, fiançailles et portraits souvenirs.",
+  },
+  {
+    id: "new-beaute-03",
+    src: "/images/studios/kds-beaute-glamour-regard.jpg",
+    title: "Regard Éditorial & Lumière Sculptée — Campagne Beauté",
+    category: "Studio, Mode & Corporate",
+    project: "Campagne Beauté & Make-up · Studio KDS",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Éclairage doux enveloppant qui révèle la profondeur du regard, la finesse du maquillage et les détails des accessoires.",
+  },
+  {
+    id: "new-mode-05",
+    src: "/images/studios/kds-mode-rochers-editorial.jpg",
+    title: "Série Magazine Beachwear & Crochet sur Roche",
+    category: "Studio, Mode & Corporate",
+    project: "Direction Artistique Beachwear · Côte Béninoise",
+    year: "2026",
+    orientation: "landscape",
+    description:
+      "Composition éditoriale horizontale mettant en avant la texture artisanale de la maille et le caractère du décor rocheux.",
+  },
+  {
+    id: "new-couple-04",
+    src: "/images/studios/kds-studio-couple-rose-duo.jpg",
+    title: "Composition Éditoriale Couple sur Fond Rose Pop",
+    category: "Mariage & Cérémonies",
+    project: "Collection Studio Couple KDS · Porto-Novo",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Pose graphique et épurée à deux soulignant la symétrie, la sobriété du blanc et la force visuelle du fond rose pop.",
+  },
+  {
+    id: "new-portrait-02",
+    src: "/images/studios/kds-studio-portrait-rose-homme.jpg",
+    title: "Portrait Studio Masculin — Colorimétrie Pop & Contraste",
+    category: "Studio, Mode & Corporate",
+    project: "Collection Studio Portraits · Porto-Novo",
+    year: "2026",
+    orientation: "portrait",
+    description:
+      "Portrait éditorial contemporain associant fond couleur saturé, lumière frontale propre et retouche naturelle.",
+  },
   // MIXED CURATED ORDER FOR MAXIMUM VISUAL IMPACT IN 3D STAGE & GRID
   {
     id: "wt-drone-01",
@@ -1260,8 +1415,145 @@ export const portfolioSectors: PortfolioSector[] = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    id: "projet-festival-masques",
+    id: "projet-editorial-plage-rochers",
     num: "01",
+    title: "Shooting Éditorial Mode — Plage, Vagues & Rochers au Flash Déporté",
+    client: "Direction Artistique Mode & Création Beachwear",
+    sector: "Marques, Pub & Restauration",
+    year: "2026",
+    location: "Côte Béninoise · KDS Studios",
+    summary:
+      "Série éditoriale mode réalisée en bord de mer, de l’heure bleue jusqu’à la nuit, associant vagues de l’océan, rochers côtiers et éclairage studio déporté.",
+    challenge:
+      "Obtenir un rendu magazine net, lumineux et contrasté en plein air nocturne malgré le vent marin, l’obscurité totale et le mouvement des vagues.",
+    solution:
+      "Déploiement d’un kit flash déporté (strobist) haute puissance avec modeleurs directionnels, exposition équilibrée sur le ciel crépusculaire et direction artistique précise.",
+    result:
+      "Des visuels spectaculaires dignes d’une couverture mode internationale, capables d’arrêter immédiatement le scroll sur les réseaux sociaux et campagnes de marque.",
+    deliverables: [
+      "Série éditoriale plage, vagues & rochers (haute définition)",
+      "Éclairage cinématographique multi-flashs en extérieur de nuit",
+      "Colorimétrie & retouche magazine naturelle",
+      "Formats paysage & vertical prêts pour campagnes digitales",
+    ],
+    recommendedOffer: "Pack Image Professionnelle",
+    ctaLabel: "Réserver un shooting éditorial",
+    gallery: [
+      {
+        src: "/images/studios/kds-mode-plage-heure-bleue.jpg",
+        caption: "Éditorial mode à l’heure bleue face aux lumières de la côte",
+      },
+      {
+        src: "/images/studios/kds-mode-rochers-nuit-allonge.jpg",
+        caption: "Contraste dramatique sur rochers côtiers au flash déporté",
+      },
+      {
+        src: "/images/studios/kds-mode-vagues-crepuscule.jpg",
+        caption: "Silhouette mode dans l’écume au crépuscule",
+      },
+      {
+        src: "/images/studios/kds-mode-rochers-lumiere-nocturne.jpg",
+        caption: "Lumière directionnelle sculptant la pose en décor nocturne",
+      },
+      {
+        src: "/images/studios/kds-mode-rochers-editorial.jpg",
+        caption: "Détail des textures crochet & pierre en cadrage magazine",
+      },
+    ],
+  },
+  {
+    id: "projet-studio-couple-pop",
+    num: "02",
+    title: "Shooting Studio Couple & Portraits Créatifs — Collection Pop Rose & N&B",
+    client: "Séances Couple, Fiançailles & Book Mannequin",
+    sector: "Studio, Corporate & Portraits",
+    year: "2026",
+    location: "Studio KDS · Houinvié, Porto-Novo",
+    summary:
+      "Direction artistique contemporaine au studio KDS mêlant portraits couple complices tout en blanc sur fond rose pop et portraits individuels couleur & noir et blanc.",
+    challenge:
+      "Allier spontanéité émotionnelle et exigence graphique pour livrer une série cohérente, moderne et immédiatement mémorable.",
+    solution:
+      "Schéma d’éclairage studio homogène sur fond rose saturé, coaching de pose fluide pour le duo et déclinaison monochrome haute précision.",
+    result:
+      "Des portraits signatures vibrants et intemporels, parfaits pour les fiançailles, save-the-date, réseaux sociaux et books professionnels.",
+    deliverables: [
+      "Séance guidée couple & portraits solo en studio climatisé",
+      "Set pop rose saturé + version fine-art noir et blanc",
+      "Retouche peau naturelle haute définition",
+      "Galerie numérique livrée en pleine résolution",
+    ],
+    recommendedOffer: "Pack Image Professionnelle",
+    ctaLabel: "Réserver ma séance Studio Couple / Book",
+    gallery: [
+      {
+        src: "/images/studios/kds-studio-couple-rose-closeup.jpg",
+        caption: "Complicité et éclat en gros plan sur fond rose pop",
+      },
+      {
+        src: "/images/studios/kds-studio-couple-rose-enlacement.jpg",
+        caption: "Duo tout en blanc — fraîcheur et élégance au studio KDS",
+      },
+      {
+        src: "/images/studios/kds-studio-couple-rose-tendresse.jpg",
+        caption: "Instant de tendresse saisi dans un éclairage doux",
+      },
+      {
+        src: "/images/studios/kds-studio-couple-rose-duo.jpg",
+        caption: "Composition éditoriale minimaliste et graphique",
+      },
+      {
+        src: "/images/studios/kds-studio-portrait-nb-homme.jpg",
+        caption: "Portrait sculptural monochrome noir et blanc",
+      },
+      {
+        src: "/images/studios/kds-studio-portrait-rose-homme.jpg",
+        caption: "Portrait masculin contemporain sur fond couleur pop",
+      },
+    ],
+  },
+  {
+    id: "projet-beaute-glamour-studio",
+    num: "03",
+    title: "Campagne Beauté, Maquillage & Portraits Glamour au Studio KDS",
+    client: "Beauté, Cosmétiques, Make-up & Portraits Prestige",
+    sector: "Studio, Corporate & Portraits",
+    year: "2026",
+    location: "Studio KDS · Houinvié, Porto-Novo",
+    summary:
+      "Série de portraits beauté haute définition conçue pour sublimer le maquillage, les bijoux, la carnation et la prestance naturelle du modèle.",
+    challenge:
+      "Rendre fidèlement chaque nuance de make-up, l’éclat de la peau et les détails fins des accessoires sans jamais lisser artificiellement le visage.",
+    solution:
+      "Éclairage beauté sculpté à faible distance, fond neutre olive valorisant les carnations chaudes et retouche éditoriale respectant la texture réelle de la peau.",
+    result:
+      "Un rendu premium immédiatement exploitable en affichage, réseaux sociaux, portfolio make-up artist et campagne de marque cosmétique.",
+    deliverables: [
+      "Portraits beauté serrés (face, profil & expression)",
+      "Éclairage studio haute fidélité carnation & make-up",
+      "Retouche peau naturelle haute résolution",
+      "Déclinaisons verticales pour Instagram, TikTok & presse",
+    ],
+    recommendedOffer: "Pack Image Professionnelle",
+    ctaLabel: "Réserver un shooting Beauté & Marque",
+    gallery: [
+      {
+        src: "/images/studios/kds-beaute-glamour-profil.jpg",
+        caption: "Portrait beauté de profil — netteté du make-up et des bijoux",
+      },
+      {
+        src: "/images/studios/kds-beaute-glamour-sourire.jpg",
+        caption: "Expression lumineuse et sourire signature au studio KDS",
+      },
+      {
+        src: "/images/studios/kds-beaute-glamour-regard.jpg",
+        caption: "Regard éditorial sous lumière douce enveloppante",
+      },
+    ],
+  },
+  {
+    id: "projet-festival-masques",
+    num: "04",
     title: "Couverture Officielle — Festival des Masques de Porto-Novo",
     client: "Événement Culturel d’Envergure Nationale",
     sector: "Grands Événements & Concerts",
@@ -1312,7 +1604,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-drone-territoire",
-    num: "02",
+    num: "05",
     title: "Valorisation Aérienne par Drone — Patrimoine, Routes & Territoires",
     client: "Missions Aériennes DJI · Tourisme, Foncier & Infrastructures",
     sector: "Drone, Immobilier & Territoire",
@@ -1355,7 +1647,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-culinaire-restaurant",
-    num: "03",
+    num: "06",
     title: "Campagne Publicitaire & Stylisme Culinaire pour Restaurant",
     client: "Restauration & Hôtellerie",
     sector: "Marques, Pub & Restauration",
@@ -1394,7 +1686,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-beninbee-institutionnel",
-    num: "04",
+    num: "07",
     title: "Reportage Institutionnel — Finale Nationale BeninBee",
     client: "BeninBee (Benin National Spelling Bee)",
     sector: "Entreprises, Institutions & ONG",
@@ -1429,7 +1721,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-portraits-studio-corporate",
-    num: "05",
+    num: "08",
     title: "Portraits de Dirigeants, Mode & Prestige au Studio KDS",
     client: "Cadres, Entrepreneurs, Artistes & Particuliers",
     sector: "Studio, Corporate & Portraits",
@@ -1480,7 +1772,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-mariages-et-dot",
-    num: "06",
+    num: "09",
     title: "Reportages Mariages de Prestige & Cérémonies de Dot",
     client: "Couples & Familles",
     sector: "Mariages & Cérémonies",
@@ -1527,7 +1819,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-concert-elifaz",
-    num: "07",
+    num: "10",
     title: "Captation Scénique — Concert Live « Fofo Logozo » (ELIFAZ)",
     client: "ELIFAZ · Production Musicale & Spectacle",
     sector: "Grands Événements & Concerts",
@@ -1561,7 +1853,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-conference-gnsd",
-    num: "08",
+    num: "11",
     title: "Couverture Corporate — Masterclass E-Commerce & Applications SaaS",
     client: "GNSD & Écosystème Digital · Porto-Novo",
     sector: "Entreprises, Institutions & ONG",
@@ -1607,7 +1899,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-octobre-rose-ong",
-    num: "09",
+    num: "12",
     title: "Campagne d’Impact Social — Sensibilisation Santé Octobre Rose",
     client: "Initiative Santé Féminine & Communauté KDS",
     sector: "Entreprises, Institutions & ONG",
@@ -1645,7 +1937,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "projet-shooting-exterieur-art",
-    num: "10",
+    num: "13",
     title: "Direction Artistique Extérieure — Série « Clair-Obscur Nature »",
     client: "Shooting Privé & Éditorial Créatif",
     sector: "Studio, Corporate & Portraits",

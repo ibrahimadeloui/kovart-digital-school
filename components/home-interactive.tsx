@@ -15,12 +15,30 @@ type SpotlightFilter = "Tout" | "Photo" | "Drone" | "Studio" | "Événements";
 
 const spotlightItems = [
   {
-    id: "projet-culinaire-restaurant",
+    id: "projet-studio-couple-pop",
+    filter: "Studio" as const,
+    categoryBadge: "STUDIO & PORTRAITS",
+    shortLabel: "Couple & Studio",
+    title: "Shooting Studio Couple, Beauté & Portraits Signatures",
+    src: "/images/studios/kds-studio-couple-rose-closeup.jpg",
+    href: "/realisations",
+  },
+  {
+    id: "projet-editorial-plage-rochers",
     filter: "Photo" as const,
-    categoryBadge: "PHOTOGRAPHIE CULINAIRE",
-    shortLabel: "Culinaire & Pub",
-    title: "Photographie culinaire, publicitaire & institutionnelle",
-    src: "/images/studios/wt-culinaire-dressage-chef.jpg",
+    categoryBadge: "ÉDITORIAL MODE",
+    shortLabel: "Mode & Plage",
+    title: "Direction artistique mode, plage & flash déporté de nuit",
+    src: "/images/studios/kds-mode-plage-heure-bleue.jpg",
+    href: "/realisations",
+  },
+  {
+    id: "projet-beaute-glamour-studio",
+    filter: "Studio" as const,
+    categoryBadge: "BEAUTÉ & GLAMOUR",
+    shortLabel: "Beauté Studio",
+    title: "Campagne beauté, maquillage éditorial & lumière sculptée",
+    src: "/images/studios/kds-beaute-glamour-profil.jpg",
     href: "/realisations",
   },
   {
@@ -33,15 +51,6 @@ const spotlightItems = [
     href: "/realisations",
   },
   {
-    id: "projet-portraits-studio-corporate",
-    filter: "Studio" as const,
-    categoryBadge: "STUDIO & CORPORATE",
-    shortLabel: "Portraits Studio",
-    title: "Portraits de dirigeants, haute couture & séances en studio",
-    src: "/images/studios/wt-studio-elegance-royale.jpg",
-    href: "/realisations",
-  },
-  {
     id: "projet-festival-masques",
     filter: "Événements" as const,
     categoryBadge: "GRANDS ÉVÉNEMENTS",
@@ -51,21 +60,12 @@ const spotlightItems = [
     href: "/realisations",
   },
   {
-    id: "projet-mariages-et-dot",
+    id: "projet-culinaire-restaurant",
     filter: "Photo" as const,
-    categoryBadge: "MARIAGES & CÉRÉMONIES",
-    shortLabel: "Mariage & Dot",
-    title: "Reportages mariages de prestige & cérémonies traditionnelles",
-    src: "/images/studios/wt-mariage-complicite.jpg",
-    href: "/realisations",
-  },
-  {
-    id: "projet-beninbee-institutionnel",
-    filter: "Événements" as const,
-    categoryBadge: "INSTITUTIONNEL",
-    shortLabel: "Institutionnel",
-    title: "Couverture officielle BeninBee, ONG & conférences nationales",
-    src: "/images/studios/wt-beninbee-finale.jpg",
+    categoryBadge: "PHOTOGRAPHIE CULINAIRE",
+    shortLabel: "Culinaire & Pub",
+    title: "Photographie culinaire, publicitaire & institutionnelle",
+    src: "/images/studios/wt-culinaire-dressage-chef.jpg",
     href: "/realisations",
   },
 ] as const;
@@ -349,7 +349,7 @@ export function HomePortfolioSpotlightSection() {
                 href="/realisations"
                 className="shine rounded-xl bg-orange px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg"
               >
-                Explorer les 10 études de cas & Devis →
+                Explorer les {portfolioProjects.length} études de cas & Devis →
               </Link>
               <Link
                 href="/kds-studios"
@@ -371,7 +371,7 @@ export function HomePortfolioSpotlightSection() {
                       src={project.gallery[0].src}
                       alt={project.title}
                       loading="lazy"
-                      className="block h-auto w-full rounded-xl transition-transform duration-700 group-hover:scale-103"
+                      className="mx-auto block h-auto max-h-[340px] w-full rounded-xl object-contain transition-transform duration-700 group-hover:scale-103"
                     />
                   </div>
 
